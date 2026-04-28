@@ -1,21 +1,16 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    长安
-    <br/>
-    你行走在朱雀大街上。
-    <br/>
-    阳光暖融融的，照着两边的建筑。
-    <br/>
-    这是一个惬意的午后。
-    <br/>
-    你来到了长安城中心的广场，周围来来往往的人很多，每个人似乎都在微笑着，你觉得心情好极了。
-    <br/>
-    长安已经很久没有这样平静了。
-    <br/>
-    你找了间酒楼坐下，点了二两牛肉，一壶酒，自斟自饮起来。
-    <br/>
-    不出所料，同样的时间，从青龙大街向广场走来了一名红衣女子...
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/6') }}">继续</a>
+<div class="plot-wrap">
+  <div class="plot-step">第五幕 · 共十三幕</div>
+  <div class="plot-title">长安</div>
+  <div class="plot-body">
+    <p>你行走在朱雀大街上。</p>
+    <p>阳光暖融融的，照着两边的建筑。这是一个惬意的午后。</p>
+    <p>你来到了长安城中心的广场，周围来来往往的人很多，每个人似乎都在微笑着，你觉得心情好极了。</p>
+    <p>长安已经很久没有这样平静了。</p>
+    <p>你找了间酒楼坐下，点了二两牛肉，一壶酒，自斟自饮起来。</p>
+    <p>不出所料，同样的时间，从青龙大街向广场走来了一名<span class="plot-red">红衣女子</span>……</p>
+  </div>
+  <a class="plot-next" href="{{ url(request, 'User/Plot/step/6') }}">继续 →</a>
+</div>
 {% endblock %}

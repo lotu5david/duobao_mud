@@ -1,11 +1,24 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    你仰天长啸，当下决定：
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/11') }}">杀掉流氓，解心头之恨</a>
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/12') }}">事不宜迟，西行救美</a>
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/13') }}">从长计议，拜师学艺</a>
+<div class="plot-wrap">
+  <div class="plot-step">第十幕 · 共十三幕</div>
+  <div class="plot-title">抉择</div>
+  <div class="plot-body">
+    <p class="plot-question">你仰天长啸，当下决定……</p>
+  </div>
+  <div class="plot-choices">
+    <a href="{{ url(request, 'User/Plot/step/11') }}" class="plot-choice">
+      <span class="choice-icon">⚔</span>
+      <span class="choice-text">杀掉流氓，解心头之恨</span>
+    </a>
+    <a href="{{ url(request, 'User/Plot/step/12') }}" class="plot-choice">
+      <span class="choice-icon">🐎</span>
+      <span class="choice-text">事不宜迟，西行救美</span>
+    </a>
+    <a href="{{ url(request, 'User/Plot/step/13') }}" class="plot-choice plot-choice-best">
+      <span class="choice-icon">📖</span>
+      <span class="choice-text">从长计议，拜师学艺</span>
+    </a>
+  </div>
+</div>
 {% endblock %}

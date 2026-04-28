@@ -1,9 +1,13 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    蓑笠客
-    <br/>
-    第二天，你带好干粮行李，备好马匹，出白虎门向西而去，在咸阳，你遇到了一名蓑笠客，阻止你西行，你百般解释无用，一怒之下拔剑相向，结果蓑笠客只一剑，便将你左臂齐生生地截了下来，蓑笠客道：“给你个教训，以后出手前先掂量一下自己的实力。”你满怀羞愤地返回长安，被人们视为废人，你最终流落街头，沦为乞丐！
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/10') }}">佛祖，请让我回到从前吧！</a>
+<div class="plot-wrap">
+  <div class="plot-step">第十二幕 · 支线</div>
+  <div class="plot-title plot-title-bad">蓑笠客</div>
+  <div class="plot-body">
+    <p>第二天，你带好干粮行李，备好马匹，出白虎门向西而去。在咸阳，你遇到了一名蓑笠客，阻止你西行，你百般解释无用，一怒之下拔剑相向。</p>
+    <p>结果蓑笠客只一剑，便将你左臂齐生生地截了下来，蓑笠客道：「给你个教训，以后出手前先掂量一下自己的实力。」</p>
+    <p>你满怀羞愤地返回长安，被人们视为废人，你最终流落街头，<span class="plot-red">沦为乞丐！</span></p>
+  </div>
+  <a class="plot-next plot-next-bad" href="{{ url(request, 'User/Plot/step/10') }}">↩ 佛祖，请让我回到从前吧！</a>
+</div>
 {% endblock %}

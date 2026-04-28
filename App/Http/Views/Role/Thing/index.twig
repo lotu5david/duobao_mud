@@ -1,15 +1,21 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    <a href="{{ url(request, 'Role/Thing/drug') }}">疗伤药</a>
-    <br/>
-    你身上带着下列这些东西(负重:{{ weight }}%)
-    <br/>
-    {% if kind == 1 %}所有{% else %}<a href="{{ url(request, 'Role/Thing/index/1') }}">所有</a>{% endif %}
-    {% if kind == 2 %}装备{% else %}<a href="{{ url(request, 'Role/Thing/index/2') }}">装备</a>{% endif %}
-    {% if kind == 3 %}书籍{% else %}<a href="{{ url(request, 'Role/Thing/index/3') }}">书籍</a>{% endif %}
-    {% if kind == 4 %}其它{% else %}<a href="{{ url(request, 'Role/Thing/index/4') }}">其它</a>{% endif %}
-    <br/>
+<div class="map-title" style="font-size:17px;">背包</div>
+
+<div style="margin-bottom:10px;">
+    <a href="{{ url(request, 'Role/Thing/drug') }}" style="color:var(--red);font-size:14px;">⚕ 使用疗伤药</a>
+    <span style="float:right;color:var(--text-dim);font-size:13px;">负重：{{ weight }}%</span>
+</div>
+
+<div class="tab-bar">
+    <a href="{{ url(request, 'Role/Thing/index/1') }}" {% if kind == 1 %}class="active"{% endif %}>全部</a>
+    <a href="{{ url(request, 'Role/Thing/index/2') }}" {% if kind == 2 %}class="active"{% endif %}>装备</a>
+    <a href="{{ url(request, 'Role/Thing/index/3') }}" {% if kind == 3 %}class="active"{% endif %}>书籍</a>
+    <a href="{{ url(request, 'Role/Thing/index/4') }}" {% if kind == 4 %}class="active"{% endif %}>其它</a>
+</div>
+
+<div class="item-list">
     {% if things is not empty %}
         {% for thing in things %}
             <a href="{{ url(request, thing.viewUrl) }}">
@@ -18,19 +24,23 @@
                 {% elseif thing.thing_id == 213 %}
                     {{ get_hans_money(thing.number) }}
                 {% elseif thing.is_letter %}
-                    一封书信
+                    📜 一封书信
                 {% else %}
                     {% if thing.row.is_no_drop %}
-                        {% if thing.equipped %}□{% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}「{{ thing.row.name }}」
+                        {% if thing.equipped %}□ {% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}「{{ thing.row.name }}」
                     {% else %}
-                        {% if thing.equipped %}□{% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}{{ thing.row.name }}
+                        {% if thing.equipped %}□ {% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}{{ thing.row.name }}
                     {% endif %}
                 {% endif %}
             </a>
-            <br/>
         {% endfor %}
+    {% else %}
+        <div style="padding:20px 0;text-align:center;color:var(--text-dim);font-size:14px;">囊中空空，一无所有</div>
     {% endif %}
+</div>
+
+<div class="action-list" style="margin-top:14px;">
     <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
-    <br/>
     <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+</div>
 {% endblock %}

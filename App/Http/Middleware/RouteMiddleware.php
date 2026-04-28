@@ -65,49 +65,12 @@ class RouteMiddleware
              */
             return (new RegController())->index($connection, $request);
         } elseif ($request->path() === '/c.css') {
-            $css = <<<CSS
-@media (min-width: 768px) {
-    div {
-        margin: 0 auto;
-        width: 414px;
-    }
-}
-
-* {
-    word-break: break-all;
-    word-wrap: break-word;
-    text-decoration: none;
-}
-
-body {
-    font-size: 18px;
-}
-
-a:link, a:visited, a:active, button.link {
-    color: #0000ee;
-}
-
-a:hover, a:focus, button.link:focus {
-    color: #ee0000;
-}
-
-button.link {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-size: 18px;
-}
-
-button.link:focus {
-    outline-style: dotted;
-    outline-width: 0;
-}
-CSS;
+            $cssFile = __DIR__ . '/../../../c.css';
+            $css = file_exists($cssFile) ? file_get_contents($cssFile) : '';
 
             return $connection->send(\response($css, 200, [
                 'Content-Type'  => 'text/css; charset=utf-8',
-                'Cache-Control' => 'public, max-age=14400, must-revalidate',
+                'Cache-Control' => 'no-cache',
             ]));
 
             /**

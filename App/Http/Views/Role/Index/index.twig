@@ -1,28 +1,26 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    <a href="{{ url(request, 'Role/Status/index') }}">身体状态</a> |
-    <a href="{{ url(request, 'Role/Info/index') }}">个人信息</a>
-    <br/>
-    <a href="{{ url(request, 'Role/Contact/index') }}">在线社交</a> |
-    <a href="{{ url(request, 'Role/Relation/index') }}">江湖关系</a>
-    <br/>
-    <a href="{{ url(request, 'Role/Thing/index') }}">随身物品</a> |
-    <a href="{{ url(request, 'Role/SpecialThing/index') }}">特殊物品</a>
-    <br/>
-    <a href="{{ url(request, 'Role/Xinfa/index') }}">查看心法</a> |
-    <a href="{{ url(request, 'Role/Mission/index') }}">任务提示</a>
-    <br/>
-    <a href="{{ url(request, 'Role/Skill/index') }}">武功配置</a> |
-    <a href="{{ url(request, 'Role/Shop/dj') }}">在线商城</a>
-    <br/>
-    江湖帮派 |
-    <a href="{{ url(request, 'Role/Top/index') }}">江湖排行</a>
-    <br/>
-    <a href="{{ url(request, 'Help/Index/index') }}">游戏帮助</a> |
-    <a href="{{ url(request, 'Role/Activity/index') }}">最新活动</a>
-    <br/>
-    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
-    <br/>
-    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+<div class="map-title" style="font-size:17px;">人物</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
+    <a href="{{ url(request, 'Role/Status/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">♡ 身体状态</a>
+    <a href="{{ url(request, 'Role/Info/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">人 个人信息</a>
+    <a href="{{ url(request, 'Role/Thing/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">⚔ 随身物品</a>
+    <a href="{{ url(request, 'Role/SpecialThing/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">★ 特殊物品</a>
+    <a href="{{ url(request, 'Role/Xinfa/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">☯ 查看心法</a>
+    <a href="{{ url(request, 'Role/Skill/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">⚡ 武功配置</a>
+    <a href="{{ url(request, 'Role/Mission/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">📜 任务提示</a>
+    <a href="{{ url(request, 'Role/Contact/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">💬 在线社交</a>
+    <a href="{{ url(request, 'Role/Relation/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">🤝 江湖关系</a>
+    <a href="{{ url(request, 'Role/Shop/dj') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">🛒 在线商城</a>
+    <a href="{{ url(request, 'Role/Top/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">🏆 江湖排行</a>
+    <a href="{{ url(request, 'Role/Activity/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">🎉 最新活动</a>
+    <a href="{{ url(request, 'Help/Index/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">❓ 游戏帮助</a>
+    <a href="{{ url(request, 'User/Center/index') }}" style="display:block;background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold-dk);padding:12px 14px;font-size:15px;color:var(--text);">🏠 游戏中心</a>
+</div>
+
+<div style="margin-top:6px;">
+    <a href="{{ url(request, 'Map/Index/index') }}" style="color:var(--text-dim);font-size:14px;">← 返回游戏</a>
+</div>
 {% endblock %}

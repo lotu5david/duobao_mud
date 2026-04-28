@@ -1,41 +1,41 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
-    <br/>
-    万人在线的中国第一手机网游，
-    <br />
-    这里有酒、有剑、有女人。
-    <br />
-    有激情、有杀戮，这里就是手机上的江湖。
-    <br />
-    <a href="{{ url(request, enterGameUrl) }}">进入江湖</a> ||
-    <a href="{{ url(request, 'Map/Index/delivery/8') }}">新手村</a>
-    <br/>
+<div style="text-align:center;padding:16px 0 10px;">
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" style="width:90px;height:auto;border:none;"/>
+    <div style="color:var(--gold);font-size:21px;letter-spacing:4px;margin-top:6px;text-shadow:0 0 12px rgba(200,160,106,0.4);">{{ config('Game', 'NAME') }}</div>
+    <div style="color:var(--text-dim);font-size:12px;letter-spacing:1px;">手机上的江湖</div>
+</div>
+
+<div style="display:flex;gap:10px;margin:12px 0;">
+    <a href="{{ url(request, enterGameUrl) }}" style="flex:1;display:block;text-align:center;background:linear-gradient(to bottom,#2c2010,#1e160a);border:1px solid var(--gold-dk);padding:11px 4px;font-size:16px;letter-spacing:2px;color:var(--gold-lt);">踏入江湖</a>
+    <a href="{{ url(request, 'Map/Index/delivery/8') }}" style="flex:1;display:block;text-align:center;background:var(--bg2);border:1px solid var(--border);padding:11px 4px;font-size:14px;color:var(--text-dim);">新手村</a>
+</div>
+
+<div class="panel">
+    <div class="panel-title">江湖公告</div>
+    <div style="font-size:14px;color:#8a7a60;line-height:2;">
+        2022年10月1日正式开启不删档内测。赞助捐赠可联系QQ群群主。<br/>
+        QQ群号：<a href="{{ config('Game', 'QQ_GROUP_LINK') }}" style="color:var(--gold);">{{ config('Game', 'QQ_GROUP') }}</a><br/>
+        游戏网址：<a href="{{ config('Game', 'ADDRESS') }}" style="color:var(--gold);">{{ config('Game', 'ADDRESS') }}</a>
+    </div>
+</div>
+
+<div class="action-list">
     <a href="{{ url(request, 'Role/Top/index') }}">江湖排行</a>
     {% if request.roleRow.name != '无名氏' %}
-        || <a href="{{ url(request, 'Map/Index/delivery/6') }}">长安客栈</a>
+    <a href="{{ url(request, 'Map/Index/delivery/6') }}">长安客栈</a>
     {% endif %}
-    <br/>
     <a href="{{ url(request, 'Func/Storage/index') }}">随身仓库</a>
-    <br/>
-    【江湖公告】
-    <br/>
-    2022年10月1日正式开启不删档内测。赞助捐赠可联系QQ群群主。
-    <br/>
-    QQ群号：<a href="{{ config('Game', 'QQ_GROUP_LINK') }}">{{ config('Game', 'QQ_GROUP') }}</a>
-    <br/>
-    游戏网址：<a href="{{ config('Game', 'ADDRESS') }}">{{ config('Game', 'ADDRESS') }}</a>
-    <br/>
     <a href="{{ url(request, 'Help/Index/index') }}">帮助攻略</a>
-    <br/>
     {% if is_manager %}
-        <a href="{{ url(request, 'Manage/Index/index') }}">游戏管理</a> | <a href="{{ url(request, 'Manage/Index/roleList') }}">玩家管理</a>
-        <br/>
+    <a href="{{ url(request, 'Manage/Index/index') }}" style="color:#e07060;">游戏管理</a>
+    <a href="{{ url(request, 'Manage/Index/roleList') }}" style="color:#e07060;">玩家管理</a>
     {% endif %}
-    ========
-    <br/>
-    <a href="{{ url(request, 'User/Center/alterPassword') }}">修改密码</a>
-    <br/>
-    <a href="{{ url(request, 'User/Center/logout') }}">退出登录</a>
+</div>
+
+<div style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px;display:flex;gap:12px;font-size:14px;">
+    <a href="{{ url(request, 'User/Center/alterPassword') }}" style="color:var(--text-dim);">修改密码</a>
+    <a href="{{ url(request, 'User/Center/logout') }}" style="color:#e07060;">退出登录</a>
+</div>
 {% endblock %}

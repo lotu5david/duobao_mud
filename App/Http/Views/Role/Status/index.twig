@@ -1,55 +1,65 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    气血：{{ role_attrs.hp }}/{{ role_attrs.maxHp }}
-    <br/>
-    内力：{{ role_attrs.mp }}/{{ role_attrs.maxMp }}
-    <br/>
-    精神：{{ role_attrs.jingshen }}/{{ role_attrs.maxJingshen }}
-    <br/>
-    潜能：{{ role_attrs.qianneng }}/{{ role_attrs.maxQianneng }}
-    <br/>
-    修为：{{ get_hans_experience(role_attrs.experience) }}
-    <br/>
-    攻击力：{{ role_attrs.equipmentAttack }}
-    <br/>
-    防御力：{{ role_attrs.equipmentDefence }}
-    <br/>
-    闪避力：{{ role_attrs.equipmentDodge }}
-    <br/>
-    当前双倍修为剩余时间：{{ double_experience_time }}秒
-    <br/>
-    当前双倍潜能剩余时间：{{ double_qianneng_time }}秒
-    <br/>
-    {% if triple_experience_time > 0 %}
-        当前三倍修为剩余时间：{{ triple_experience_time }}秒
-        <br/>
-    {% endif %}
-    {% if triple_qianneng_time > 0 %}
-        当前三倍潜能剩余时间：{{ triple_qianneng_time }}秒
-        <br/>
-    {% endif %}
-    {% if double_xinfa_time > 0 %}
-        当前双倍心法剩余时间：{{ double_xinfa_time }}秒
-        <br/>
-    {% endif %}
-    {% if triple_xinfa_time > 0 %}
-        当前三倍心法剩余时间：{{ triple_xinfa_time }}秒
-        <br/>
-    {% endif %}
-    {% if vip_double_time > 0 %}
-        当前VIP双倍剩余时间：{{ vip_double_time }}秒
-        <br/>
-    {% endif %}
-    {% if no_kill_time > 0 %}
-        当前免死金牌剩余时间：{{ no_kill_time }}秒
-        <br/>
-    {% endif %}
+
+<div class="map-title" style="font-size:17px;">角色状态</div>
+
+<div class="panel">
+    <div class="panel-title">生命 · 内力</div>
+
+    <div class="stat-bar-wrap">
+        <div class="stat-label">气血 {{ role_attrs.hp }} / {{ role_attrs.maxHp }}</div>
+        {% set pct = role_attrs.maxHp > 0 ? (role_attrs.hp / role_attrs.maxHp * 100)|round : 0 %}
+        <div class="stat-bar"><div class="stat-bar-fill bar-hp" style="width:{{ pct > 100 ? 100 : (pct < 0 ? 0 : pct) }}%"></div></div>
+    </div>
+    <div class="stat-bar-wrap">
+        <div class="stat-label">内力 {{ role_attrs.mp }} / {{ role_attrs.maxMp }}</div>
+        {% set pct = role_attrs.maxMp > 0 ? (role_attrs.mp / role_attrs.maxMp * 100)|round : 0 %}
+        <div class="stat-bar"><div class="stat-bar-fill bar-mp" style="width:{{ pct > 100 ? 100 : (pct < 0 ? 0 : pct) }}%"></div></div>
+    </div>
+    <div class="stat-bar-wrap">
+        <div class="stat-label">精神 {{ role_attrs.jingshen }} / {{ role_attrs.maxJingshen }}</div>
+        {% set pct = role_attrs.maxJingshen > 0 ? (role_attrs.jingshen / role_attrs.maxJingshen * 100)|round : 0 %}
+        <div class="stat-bar"><div class="stat-bar-fill bar-jing" style="width:{{ pct > 100 ? 100 : (pct < 0 ? 0 : pct) }}%"></div></div>
+    </div>
+    <div class="stat-bar-wrap">
+        <div class="stat-label">潜能 {{ role_attrs.qianneng }} / {{ role_attrs.maxQianneng }}</div>
+        {% set pct = role_attrs.maxQianneng > 0 ? (role_attrs.qianneng / role_attrs.maxQianneng * 100)|round : 0 %}
+        <div class="stat-bar"><div class="stat-bar-fill bar-qian" style="width:{{ pct > 100 ? 100 : (pct < 0 ? 0 : pct) }}%"></div></div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-title">战斗属性</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:15px;">
+        <div>修为：<span style="color:var(--gold);">{{ get_hans_experience(role_attrs.experience) }}</span></div>
+        <div>攻击力：<span style="color:var(--gold);">{{ role_attrs.equipmentAttack }}</span></div>
+        <div>防御力：<span style="color:var(--gold);">{{ role_attrs.equipmentDefence }}</span></div>
+        <div>闪避力：<span style="color:var(--gold);">{{ role_attrs.equipmentDodge }}</span></div>
+    </div>
+</div>
+
+{% if double_experience_time > 0 or double_qianneng_time > 0 or triple_experience_time > 0 or triple_qianneng_time > 0 or double_xinfa_time > 0 or triple_xinfa_time > 0 or vip_double_time > 0 or no_kill_time > 0 %}
+<div class="panel">
+    <div class="panel-title">加成状态</div>
+    <div style="font-size:14px;color:#a09070;">
+        {% if double_experience_time > 0 %}<div>双倍修为剩余：<span style="color:var(--gold-lt);">{{ double_experience_time }}秒</span></div>{% endif %}
+        {% if double_qianneng_time > 0 %}<div>双倍潜能剩余：<span style="color:var(--gold-lt);">{{ double_qianneng_time }}秒</span></div>{% endif %}
+        {% if triple_experience_time > 0 %}<div>三倍修为剩余：<span style="color:var(--gold-lt);">{{ triple_experience_time }}秒</span></div>{% endif %}
+        {% if triple_qianneng_time > 0 %}<div>三倍潜能剩余：<span style="color:var(--gold-lt);">{{ triple_qianneng_time }}秒</span></div>{% endif %}
+        {% if double_xinfa_time > 0 %}<div>双倍心法剩余：<span style="color:var(--gold-lt);">{{ double_xinfa_time }}秒</span></div>{% endif %}
+        {% if triple_xinfa_time > 0 %}<div>三倍心法剩余：<span style="color:var(--gold-lt);">{{ triple_xinfa_time }}秒</span></div>{% endif %}
+        {% if vip_double_time > 0 %}<div>VIP双倍剩余：<span style="color:var(--gold-lt);">{{ vip_double_time }}秒</span></div>{% endif %}
+        {% if no_kill_time > 0 %}<div>免死金牌剩余：<span style="color:var(--gold-lt);">{{ no_kill_time }}秒</span></div>{% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="action-list" style="margin-top:14px;">
     <a href="{{ url(request, 'Role/Skill/index') }}">技能配置</a>
-    <br/>
     <a href="{{ url(request, 'Role/Status/mp') }}">修炼内力</a>
-    <br/>
     <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
-    <br/>
     <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+</div>
+
 {% endblock %}

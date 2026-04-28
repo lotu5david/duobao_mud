@@ -3,22 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="theme-color" content="#0c0c10">
     <link rel="icon" href="data:;base64,=">
     <link rel="stylesheet" type="text/css" href="/c.css">
     <title>{% if title is not empty %}{{ title }} - {% endif %}{{ config('Game', 'NAME') }}</title>
 </head>
 <body>
-    <div>
+<div id="loading-mask"><div class="loading-spinner"></div></div>
+<div class="game-container">
+    <div class="game-content">
         {% block body %}
         {% endblock %}
-        <br/>
-        ({{ get_execute_millisecond_time(request) }})
-        {% if request.userAgent %}
-            <br/>
-            ({{ get_ua_info(request) }})
-        {% endif %}
-        <br/>
-        {{ get_current_datetime() }}
     </div>
+    <div class="meta-info">
+        {{ get_current_datetime() }}
+        {% if request.userAgent %} · {{ get_ua_info(request) }}{% endif %}
+         · {{ get_execute_millisecond_time(request) }}
+    </div>
+</div>
+{% if request.roleSid %}
+<nav class="bottom-nav">
+    <a href="{{ url(request, 'Map/Index/index') }}"><span class="nav-icon">⛰</span>地图</a>
+    <a href="{{ url(request, 'Role/Status/index') }}"><span class="nav-icon">♡</span>状态</a>
+    <a href="{{ url(request, 'Role/Thing/index') }}"><span class="nav-icon">⚔</span>背包</a>
+    <a href="{{ url(request, 'Role/Index/index') }}"><span class="nav-icon">人</span>人物</a>
+</nav>
+{% endif %}
+<script>
+(function(){
+    var mask    = document.getElementById('loading-mask');
+    var content = document.querySelector('.game-container');
+
+    function navigate(url) {
+        mask.classList.add('show');
+        fetch(url, {headers: {'X-Requested-With': 'XMLHttpRequest'}})
+            .then(function(r){ return r.text(); })
+            .then(function(html){
+                var parser  = new DOMParser();
+                var doc     = parser.parseFromString(html, 'text/html');
+                var newBody = doc.querySelector('.game-container');
+                var newNav  = doc.querySelector('.bottom-nav');
+                if (newBody) {
+                    content.innerHTML = newBody.innerHTML;
+                    var nav = document.querySelector('.bottom-nav');
+                    if (nav && newNav) nav.innerHTML = newNav.innerHTML;
+                    window.scrollTo(0, 0);
+                    history.pushState(null, '', url);
+                } else {
+                    window.location.href = url;
+                }
+            })
+            .catch(function(){ window.location.href = url; })
+            .finally(function(){ mask.classList.remove('show'); });
+    }
+
+    function submitForm(form) {
+        mask.classList.add('show');
+        var data   = new FormData(form);
+        var url    = form.action || window.location.href;
+        var method = (form.method || 'get').toUpperCase();
+        var opts   = {method: method, headers: {'X-Requested-With': 'XMLHttpRequest'}};
+        if (method === 'POST') { opts.body = data; }
+        else { url += (url.indexOf('?') < 0 ? '?' : '&') + new URLSearchParams(data).toString(); }
+        fetch(url, opts)
+            .then(function(r){ return r.text(); })
+            .then(function(html){
+                var parser  = new DOMParser();
+                var doc     = parser.parseFromString(html, 'text/html');
+                var newBody = doc.querySelector('.game-container');
+                var newNav  = doc.querySelector('.bottom-nav');
+                if (newBody) {
+                    content.innerHTML = newBody.innerHTML;
+                    var nav = document.querySelector('.bottom-nav');
+                    if (nav && newNav) nav.innerHTML = newNav.innerHTML;
+                    window.scrollTo(0, 0);
+                    history.pushState(null, '', url);
+                } else {
+                    form.submit();
+                }
+            })
+            .catch(function(){ form.submit(); })
+            .finally(function(){ mask.classList.remove('show'); });
+    }
+
+    document.addEventListener('click', function(e){
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href.indexOf('javascript') === 0 || href.indexOf('#') === 0) return;
+        // 外链直接跳
+        if (a.hostname && a.hostname !== location.hostname) return;
+        e.preventDefault();
+        navigate(a.href);
+    });
+
+    document.addEventListener('submit', function(e){
+        e.preventDefault();
+        submitForm(e.target);
+    });
+
+    window.addEventListener('popstate', function(){
+        navigate(location.href);
+    });
+})();
+</script>
 </body>
 </html>

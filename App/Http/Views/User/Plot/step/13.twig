@@ -1,9 +1,12 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    拜师
-    <br/>
-    当天下午，你满身血污地出现在长安客栈。听说少林、五岳、乾意教在客栈都有人物驻扎，你准备先拜师，然后去广场附近流氓那打听劫走萧萧的是什么人。你发誓要刻苦学艺，早日救回梦中情人。
-    <br/>
-    <a href="{{ url(request, 'User/Plot/over') }}">开始游戏</a>
+<div class="plot-wrap">
+  <div class="plot-step">第十三幕 · 终章</div>
+  <div class="plot-title">拜师</div>
+  <div class="plot-body">
+    <p>当天下午，你满身血污地出现在长安客栈。听说少林、五岳、乾意教在客栈都有人物驻扎，你准备先拜师，然后去广场附近流氓那打听劫走萧萧的是什么人。</p>
+    <p class="plot-comment">你发誓要刻苦学艺，早日救回梦中情人。</p>
+  </div>
+  <a class="plot-next plot-start" href="{{ url(request, 'User/Plot/over') }}">踏入江湖 ⚔</a>
+</div>
 {% endblock %}

@@ -1,13 +1,14 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    她风情万种，楚楚动人，当真是我见犹怜。
-    <br/>
-    这时候她在轻轻拨弄着衣带。
-    <br/>
-    广场上的人们顿时都停下了脚步，目光不觉都向她看去，她遥望着在场的众人，微微一笑。
-    <br/>
-    一双妙目间情意流动，顾盼生姿。
-    <br/>
-    <a href="{{ url(request, 'User/Plot/step/7') }}">继续</a>
+<div class="plot-wrap">
+  <div class="plot-step">第六幕 · 共十三幕</div>
+  <div class="plot-title">红衣</div>
+  <div class="plot-body">
+    <p>她风情万种，楚楚动人，当真是我见犹怜。</p>
+    <p>这时候她在轻轻拨弄着衣带。</p>
+    <p>广场上的人们顿时都停下了脚步，目光不觉都向她看去，她遥望着在场的众人，微微一笑。</p>
+    <p class="plot-comment">一双妙目间情意流动，顾盼生姿。</p>
+  </div>
+  <a class="plot-next" href="{{ url(request, 'User/Plot/step/7') }}">继续 →</a>
+</div>
 {% endblock %}

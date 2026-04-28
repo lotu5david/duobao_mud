@@ -1,13 +1,17 @@
 {% extends "Base/parent.twig" %}
-
 {% block body %}
-    你获得一百文铜钱
-    <br/>
-    欢迎进入这个真实互动的江湖，在这里，你可以与真人比武，可以与真人交友，俗话说人的名树的影，建议你先进入新手村取个名字，然后生活一段时间熟悉后再踏入江湖。
-    <br/>
-    <a href="{{ url(request, 'Help/Primary/index') }}">进入教程</a>
-    <br/>
-    <a href="{{ url(request, 'Map/Index/delivery/8') }}">进入新手村</a>
-    <br/>
-    <a href="{{ url(request, 'Map/Index/delivery/8') }}">直接进入江湖</a>
+<div class="plot-wrap">
+  <div style="text-align:center;padding:24px 0 12px;">
+    <div style="font-size:42px;margin-bottom:10px;">⚔</div>
+    <div style="color:var(--gold);font-size:22px;letter-spacing:4px;text-shadow:0 0 16px rgba(200,160,106,0.5);">江湖，等你已久</div>
+  </div>
+  <div class="panel" style="text-align:center;margin:16px 0;">
+    <div style="color:var(--gold-lt);font-size:17px;margin-bottom:8px;">🪙 获得一百文铜钱</div>
+    <div style="color:var(--text-dim);font-size:14px;line-height:2.2;">欢迎进入这个真实互动的江湖<br>在这里，你可以与真人比武、与真人交友<br>建议先进入新手村取个名字，熟悉后再踏入江湖</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+    <a href="{{ url(request, 'Map/Index/delivery/8') }}" class="plot-start" style="display:block;text-align:center;padding:15px;font-size:17px;letter-spacing:3px;">进入新手村</a>
+    <a href="{{ url(request, 'Help/Primary/index') }}" style="display:block;text-align:center;background:var(--bg2);border:1px solid var(--border);padding:12px;font-size:15px;color:var(--text-dim);">查看新手教程</a>
+  </div>
+</div>
 {% endblock %}

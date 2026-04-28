@@ -1,47 +1,31 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/1') }}">阅读新手必看16条</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/2') }}">拜师学艺（大侠之路）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/3') }}">挣钱（混江湖，钱也很重要）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/4') }}">永不迷路</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/5') }}">打怪练级（提高修行）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/6') }}">买武器（刀子在手胆气壮）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/7') }}">配置绝招</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/8') }}">找美女/帅哥聊天</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/9') }}">拜玩家做师傅</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/10') }}">开始英雄救美的传奇</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/11') }}">玩点休闲小游戏（钓鱼/赌大小）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/12') }}">冒险（四处逛逛）</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/13') }}">真人PK</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/14') }}">组队与帮派</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/15') }}">寻找武功秘籍</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/16') }}">不同级别打怪和升级地点</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/17') }}">送信</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/18') }}">结交义兄弟/夫妻</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/19') }}">英雄难过美人关</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/20') }}">去论坛求助</a>
-    <br/>
-    <a href="{{ url(request, 'Map/WhatCanIDo/description/21') }}">快速成为高手</a>
-    <br/>
-    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+<div class="map-title" style="font-size:17px;">我能做什么</div>
+<div class="item-list">
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/1') }}">📖 阅读新手必看16条</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/2') }}">🧙 拜师学艺（大侠之路）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/3') }}">💰 挣钱（混江湖，钱也很重要）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/4') }}">🗺 永不迷路</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/5') }}">⚔ 打怪练级（提高修行）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/6') }}">🗡 买武器（刀子在手胆气壮）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/7') }}">✨ 配置绝招</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/8') }}">💬 找美女/帅哥聊天</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/9') }}">🤝 拜玩家做师傅</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/10') }}">🦸 开始英雄救美的传奇</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/11') }}">🎣 玩点休闲小游戏（钓鱼/赌大小）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/12') }}">🌄 冒险（四处逛逛）</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/13') }}">👊 真人PK</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/14') }}">👥 组队与帮派</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/15') }}">📚 寻找武功秘籍</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/16') }}">📊 不同级别打怪和升级地点</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/17') }}">✉ 送信</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/18') }}">💑 结交义兄弟/夫妻</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/19') }}">❤ 英雄难过美人关</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/20') }}">💡 去论坛求助</a>
+    <a href="{{ url(request, 'Map/WhatCanIDo/description/21') }}">🚀 快速成为高手</a>
+</div>
+<div style="margin-top:14px;">
+    <a href="{{ url(request, 'Map/Index/index') }}" style="color:var(--text-dim);font-size:14px;">← 返回游戏</a>
+</div>
 {% endblock %}

@@ -1,32 +1,22 @@
 {% extends "Base/parent.twig" %}
 
 {% block body %}
-    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
-    <br/>
-    万人在线的中国第一手机网游，
-    <br />
-    这里有酒、有剑、有女人。
-    <br />
-    有激情、有杀戮，这里就是手机上的江湖。
-    <br />
-    {% if message is not empty %}
-        <span style="color: #ff0000;">{{ message }}</span>
-        <br/>
-    {% endif %}
-    <form action="" method="post">
-        用户名:
-        <br/>
-        <label>
-            <input type="text" name="username">
-        </label>
-        <br/>
-        密码:
-        <br/>
-        <label>
-            <input type="password" name="password">
-        </label>
-        <br/>
-        <input type="submit" value="登录">
-    </form>
-    没有账号?&nbsp;<a href="reg">点击注册</a>
+<div style="text-align:center; padding: 20px 0 10px;">
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" style="width:120px;height:auto;border:none;"/>
+    <div style="color:#c8a06a;font-size:22px;letter-spacing:4px;margin-top:8px;text-shadow:0 0 12px rgba(200,160,106,0.5);">{{ config('Game', 'NAME') }}</div>
+    <div style="color:#7a6a5a;font-size:13px;letter-spacing:1px;margin-top:4px;">手机上的江湖</div>
+</div>
+{% if message is not empty %}
+    <div style="color:#e07060;background:rgba(200,60,60,0.1);border-left:2px solid #e07060;padding:8px 12px;margin:8px 0;font-size:14px;">{{ message }}</div>
+{% endif %}
+<form action="" method="post">
+    <div style="margin-bottom:4px;color:#7a6a5a;font-size:14px;">用户名</div>
+    <input type="text" name="username" placeholder="请输入用户名" autocomplete="username">
+    <div style="margin-bottom:4px;color:#7a6a5a;font-size:14px;">密码</div>
+    <input type="password" name="password" placeholder="请输入密码" autocomplete="current-password">
+    <input type="submit" value="踏 入 江 湖" style="width:100%;margin-top:8px;">
+</form>
+<div style="text-align:center;margin-top:12px;font-size:14px;color:#7a6a5a;">
+    还未立足江湖？&nbsp;<a href="reg" style="color:#c8a06a;">点击注册</a>
+</div>
 {% endblock %}
