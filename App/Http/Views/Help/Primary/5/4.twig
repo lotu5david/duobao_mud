@@ -1,0 +1,29 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    然后请点击「切磋」
+    <br/>
+    【平民】木人
+    <br/>
+    一个练功用的比武木人，制作精巧，如同真人一般。
+    <br/>
+    它细皮嫩肉，口齿伶俐。
+    <br/>
+    看起来不到十岁。
+    <br/>
+    武功看起来好像不堪一击，出手似乎极轻。
+    <br/>
+    它看起来气血充盈。
+    <br/>
+    对话
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/5') }}">切磋</a>
+    <br/>
+    杀戮
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

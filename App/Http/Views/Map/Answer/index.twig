@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    想知道自己的江湖见闻多高吗？每天可以来这里回答两道问题，回答正确会有奖励哟。
+    <br/>
+    <a href="{{ url(request, 'Map/Answer/question1') }}">挑战第一题</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Answer/question2') }}">挑战第二题</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/Index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

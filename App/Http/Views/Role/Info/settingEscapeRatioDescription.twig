@@ -1,0 +1,10 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    假如你的逃跑系数设定为50%，当你和别人发生战斗时，生命值小于最大值50%时，系统会帮你自动下逃跑指令。玩家可以根据战斗的危险程度，以及网速来设定自己合理的设置逃跑系数。
+
+    <br/>
+    <a href="{{ url(request, 'Role/Info/setting') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

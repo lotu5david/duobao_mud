@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    和玩家切磋，当其中一方血量低于50%时将会自动结束战斗。玩家切磋为和平的战斗交流，不会导致死亡惩罚。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/13') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

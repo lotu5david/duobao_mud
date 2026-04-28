@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【江湖排行榜】
+    <br/>
+    <a href="{{ url(request, 'Role/Top/GaoShou/1') }}">高手如云</a> |
+    <a href="{{ url(request, 'Role/Top/JueShi/1') }}">绝世美女</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Top/wuGong/1') }}">武功盖世</a> |
+    <a href="{{ url(request, 'Role/Top/FengLiu/1') }}">风流倜傥</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Top/FuJia/1') }}">富甲天下</a> | <a href="{{ url(request, 'Role/Top/LengXue/1') }}">冷血杀手</a>
+
+    <br/>
+    <a href="{{ url(request, 'Role/Top/XinFa/1') }}">心法排行</a> | <a href="{{ url(request, 'Role/Top/Vip') }}">VIP排行</a>
+    <br/>
+
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

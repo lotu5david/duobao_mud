@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    是否花费{{ get_hans_money(money) }}，贿赂狱卒？
+    <br/>
+    <a href="{{ url(request, 'Func/Jail/briberyPost') }}">确定</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <form action="{{ url(request, 'Func/Storage/search') }}" method="post">
+        <input type="text" name="name"><input type="submit" value="搜索">
+    </form>
+    仓库容量：{{ count }}/{{ request.roleRow.storage }}
+    <a href="{{ url(request, 'Func/Storage/extendQuestion') }}">扩充仓库</a>
+    <br/>
+    {% if things is empty %}
+        你的仓库空空如也。
+        <br/>
+    {% else %}
+        您要取出以下哪些物品？
+        <br/>
+        {% for thing in things %}
+            <a href="{{ url(request, thing.viewUrl) }}">一{{ thing.row.unit }}{{ thing.row.name }}</a> <a
+                href="{{ url(request, thing.popUrl) }}">取出</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if last_url is not empty %}
+        <a href="{{ url(request, last_url) }}">上一页</a>
+    {% endif %}
+    {% if next_url is not empty %}
+        <a href="{{ url(request, next_url) }}">下一页</a>
+    {% endif %}
+    {% if page_max > 0 %}
+        页数（{{ page }}/{{ page_max }}）
+        <br/>
+    {% endif %}
+    {% if count >= request.roleRow.storage %}
+        你的仓库已经满了。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Func/Storage/pushIndex') }}">存入物品</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

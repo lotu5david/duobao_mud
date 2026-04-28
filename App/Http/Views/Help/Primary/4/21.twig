@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    讨论一个人某种武功的等级是主要基于其特殊武功的水平的，但是没有用刀基础却去学特殊的刀法是不能的，难道用花架子去打架吗？所以基本武功也在有效等级中起辅助的作用，因此武功有效级的定义就成为（基本武功等级／２＋特殊武功等级）。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/12') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

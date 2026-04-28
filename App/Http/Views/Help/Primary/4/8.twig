@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    现在请点击最下面的「我的技能」来查看你所学会的武功，这个也可以点击自己的状态选项中的身体状态菜单，然后进入技能配置项查看自己的技能
+    <br/>
+    基本剑法(40级/0%)
+    <br/>
+    回风拂柳剑(40级/0%)
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/9') }}">我的技能</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

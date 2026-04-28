@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    然后输入你想说的话，譬如“哈哈”。
+    <br/>
+    你想说些什么：哈哈 <a href="{{ url(request, 'Help/Primary/description/3/13') }}">确认</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

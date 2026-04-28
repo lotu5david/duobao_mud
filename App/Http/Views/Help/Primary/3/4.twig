@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    随着时代的发展，各种社交软件层出不穷，我们也创建了官方QQ群：{{ config('Game', 'QQ_GROUP') }}欢迎大家加入Q群，一起交流。加入Q群还可联系管理者领取入群礼包一份哦，水群提升群内聊天等级更可领取更多礼包。赶紧加入吧！
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/1') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

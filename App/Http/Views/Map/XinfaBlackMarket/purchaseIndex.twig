@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择购买的心法类别：
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchAll') }}">查找所有</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByKind') }}">类型查找</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel') }}">等级查找</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill') }}">技能查找</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySect') }}">门派查找</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你确定要用{{ price }}元宝购买{{ number }}{{ dj.unit }}{{ dj.name }}吗？
+    <br/>
+    <a href="{{ url(request, dj.buyUrl) }}">确定购买</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Shop/dj') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

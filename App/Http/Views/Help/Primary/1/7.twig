@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这个链接是用于和人物交谈的，如果是NPC，他可能会告诉你一些有用的信息，如果是玩家，你就可以给他发在线消息跟他聊天。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/5') }}">返回人物信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

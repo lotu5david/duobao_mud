@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    无论对方是NPC还是玩家，双方都会立刻进入战斗，而且战斗会持续到一方逃跑或者死亡。关于战斗的详细说明待会儿你可以去看看战斗篇的教程。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/5') }}">返回人物信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

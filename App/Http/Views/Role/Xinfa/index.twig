@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if role_xinfas is not empty %}
+        你身上带着下列心法：
+        <br/>
+        {% for role_xinfa in role_xinfas %}
+            <a href="{{ url(request, role_xinfa.viewUrl) }}">{% if role_xinfa.practiced %}*{% endif %}{% if role_xinfa.equipped %}#{% endif %}{% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}</a>
+            <br/>
+        {% endfor %}
+    {% else %}
+        你身上没有任何心法！
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

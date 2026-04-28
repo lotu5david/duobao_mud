@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    前面不是拜过师学过艺了吗？武功有两种：基本武功和特殊武功，例如：基本拳法和大金刚拳。特殊武功前面会有一个小方框，特殊武功学到第5招就可以发绝招，但需要配置一下：依次点击状态/选项―身体状态―技能配置―基本武功（如基本拳法），然后选择特殊武功如大金刚拳就配置成功了。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

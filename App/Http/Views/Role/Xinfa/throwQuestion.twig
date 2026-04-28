@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    确定要丢弃这本{% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}吗？
+    <br/>
+    <a href="{{ url(request, throwUrl) }}">确定</a>
+    <br/>
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

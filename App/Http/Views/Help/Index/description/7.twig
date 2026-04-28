@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [游戏帮派]
+    <br/>
+    游戏中玩家可以自由创建帮派，加入帮派。
+    <br/>
+    俗话说：双拳难敌四手，寻找志同道合的朋友，加入帮派一起浪迹江湖才是明智之举。
+    <br/>
+    创建帮派后需要管理人员进行审批，审批通过后才能上线。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

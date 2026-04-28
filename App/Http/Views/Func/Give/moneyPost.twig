@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    现在你欲赠送{{ money }}给{{ o_role_row.name }}。
+    <br/>
+    等待{{ o_role_row.name }}回应
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

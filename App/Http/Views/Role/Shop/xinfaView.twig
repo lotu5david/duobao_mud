@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【{{ xinfa.row.name }}】
+    <br/>
+    门派：{{ xinfa.sect }}
+    <br/>
+    所需修行：{{ get_hans_number(xinfa.row.experience) }}年
+    <br/>
+    {% if xinfa.skill is not empty %}
+        所需技能：{{ xinfa.row.skill_lv }}级{{ xinfa.skill.name }}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, xinfa.buyUrl) }}">购买</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Shop/xinfa') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

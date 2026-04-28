@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    游戏中有三个基础门派
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/24') }}">五岳剑派</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/25') }}">少林</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/26') }}">魔教</a>
+    <br/>
+    除了以上三个基础门派外，江湖中还有不少隐藏门派特殊门派，需玩家自行探索。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

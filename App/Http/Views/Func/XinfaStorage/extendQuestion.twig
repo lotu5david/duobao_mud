@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你当前有一根金丝楠木，是否确认用它来扩建心法仓库？
+    <br/>
+    <a href="{{ url(request, 'Func/XinfaStorage/extendPost') }}">确认</a>
+    <br/>
+    <a href="{{ url(request, 'Func/XinfaStorage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

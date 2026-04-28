@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你把{{ thing.row.name }}递给了铁匠。只见铁匠拿起工具一阵叮叮当当……
+    <br/>
+    随后铁匠说道：“这位大侠，您的{{ thing.row.name }}修好了。”
+    <br/>
+    你看了看，满意地掏出了{{ price }}。
+    <br/>
+    <a href="{{ url(request, 'Func/Fix/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

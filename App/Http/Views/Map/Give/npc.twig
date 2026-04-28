@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你身上带着下列可以赠送的物品：
+    <br/>
+    请选择你要赠送给【{{ npc.name }}】的物品。
+    <br/>
+    {% for role_thing in role_things %}
+        <a href="{{ url(request, role_thing.give_question_url) }}">
+            {% if role_thing.is_letter %}
+                一封书信
+            {% elseif role_thing.thing_id == 213 %}
+                {{ get_hans_money(role_thing.number) }}
+            {% else %}
+                {% if role_thing.row.is_no_drop %}
+                    {{ get_hans_number(role_thing.number) }}{{ role_thing.row.unit }}「{{ role_thing.row.name }}」
+                {% else %}
+                    {{ get_hans_number(role_thing.number) }}{{ role_thing.row.unit }}{{ role_thing.row.name }}
+                {% endif %}
+            {% endif %}
+        </a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

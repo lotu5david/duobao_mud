@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你可以向商店伙计购买下列心法：
+    <br/>
+    {% for xinfa in xinfas %}
+        <a href="{{ url(request, xinfa.viewUrl) }}">一本{{ xinfa.name }}({{ xinfa.price }})</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

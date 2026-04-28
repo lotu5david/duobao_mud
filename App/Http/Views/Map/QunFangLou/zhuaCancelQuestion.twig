@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这位大侠是不想帮小女子收集{{ thing.name }}了吗？
+    <br/>
+    <a href="{{ url(request, cancel_url) }}">取消任务</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    也就是将你的当前数据保存，系统每10分钟和你离开的时候也都会帮你存盘，所以这个功能用的时候不多(你完全可以不必使用)。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/2/11'Primary/description/2) }}">返回个人信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

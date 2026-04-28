@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    潜能：80
+    <br/>
+    潜能是用来学习武功的点数，向师傅学习技能需要消耗潜能，通过战斗或完成特定的任务获得。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

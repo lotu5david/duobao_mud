@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你想用传送石传送到【{{ region }}】-【{{ map.name }}】吗？
+    <br/>
+    使用次数：{{ dj.times }}/200
+    <br/>
+    <a href="{{ url(request, cs_url) }}">传送</a>
+    <br/>
+    <a href="{{ url(request, 'Role/SpecialThing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

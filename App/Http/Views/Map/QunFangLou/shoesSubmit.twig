@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    阿碧高兴地接过{{ thing.name }}，递给你一粒橙色的小药丸，说道：“谢谢你帮我完成心愿，这是给你的奖励。”
+    你接过药丸，仰头服下，你的功力增加了。（你得到了{{ experience }}修行{% if reward is not empty %}{{ reward }}{% endif %}。）
+    <br/>
+    <a href="{{ url(request, continue_url) }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    譬如你想和在线玩家我是云打个招呼，请点击「发消息」。
+    <br/>
+    我是云 女 加为好友 <a href="{{ url(request, 'Help/Primary/description/3/12') }}">发消息</a>
+    <br/>
+    我是风 男 加为好友 发消息
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

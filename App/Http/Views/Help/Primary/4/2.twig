@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    游戏中三个门派的初级师傅在长安客栈，请点击对应的师傅选择拜师
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/3') }}">五岳剑派 柳如烟</a>
+    <br/>
+    少林 清法比丘
+    <br/>
+    魔教 无名乞丐
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

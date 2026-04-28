@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你现在和{{ o_role_row.name }}交易{{ role_drug.row.name }}
+    <br/>
+    你想交易多少{{ role_drug.row.unit }}{{ role_drug.row.name }}？
+    <form action="{{ url(request, post_url) }}" method="post">
+        请输入数量：
+        <br/>
+        <input type="text" name="number">
+        <br/>
+        请输入你想换取的白银数量：
+        <br/>
+        <input type="text" name="price">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, back_url) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

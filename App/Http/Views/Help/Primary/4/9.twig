@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    武功有效级别为（基本武功等级／２＋特殊武功等级）所以只有把特殊武功配合对应的基本武功，你的武功威力才会大大增强
+    <br/>
+    下面就是你所学的技能然后教你如何把一项特殊武功配合基本武功，请点击「基本剑法」
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/10') }}">基本剑法(2级/0%)</a>
+    <br/>
+    回风拂柳剑(2级/0%)
+    <br/>
+    每个技能左边的数值是该项技能的等级，右边的数值表示该技能当前等级的熟练度，当熟练度到满一百，技能就会自动升级，每次学习或者读书都是增加右边的熟练度。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

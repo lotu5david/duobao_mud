@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ dj.row.name }}
+    <br/>
+    {{ dj.row.description }}
+    <br/>
+    {{ dj.row.status }}
+    <br/>
+    特效：不可掉落
+    <br/>
+    特效：不可丢弃
+    <br/>
+    特效：不可交易
+    <br/>
+    特效：不可给予
+    <br/>
+    {% if dj.useUrl is not empty %}
+        <a href="{{ url(request, dj.useUrl) }}">使用</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

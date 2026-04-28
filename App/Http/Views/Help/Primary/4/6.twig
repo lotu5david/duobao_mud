@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    点击你要学习的武功：譬如，你先点击「基本剑法」
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/7') }}">基本剑法(40级/0%)</a>
+    <br/>
+    □回风拂柳剑(40级/0%)
+    <br/>
+    我的技能
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

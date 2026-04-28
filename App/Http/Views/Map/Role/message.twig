@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你想对{{ role_row.name }}说什么？
+    <form action="{{ url(request, send_url) }}" method="post">
+        <label>
+            <input type="text" name="content">
+        </label>
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

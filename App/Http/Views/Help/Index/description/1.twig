@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [基本动作]
+    <br/>
+    1、移动：点击相关链接就可以移动房间，如北、南等等。
+    <br/>
+    2、聊天：分为私人、全服和帮派3个频道，不同的频道可看到不同的信息。
+    <br/>
+    3、状态：可以查看自身状态，是一个重要的选项。
+    <br/>
+    [其他动作]
+    <br/>
+    1、储存：玩家10分钟不做任何动作就会下线，此时您的数据将被自动记录下来。
+    <br/>
+    2、马车：每个区域（城市）的中心都二十四小时有马车，乘坐马车可以快速前往想去的城市。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    在长安城的某处，有一个桃园，你可以叫上你的朋友，去那里，点击“结拜”，然后选择你的朋友的名字，对方也点同意，你们就可以结拜成功。之后对方打怪你也能自动获得修行；长安某处还有一个洞房，你叫上你心爱的人去那里，点“求婚”，对方同意后你们就可以成为夫妻，之后对方打怪你也可自动升级。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

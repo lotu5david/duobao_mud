@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ sentence }}
+    <br/>
+    {% if consecutive_mission_message is not empty %}
+        {{ consecutive_mission_message }}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

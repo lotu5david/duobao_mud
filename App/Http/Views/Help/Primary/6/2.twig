@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    为了大家能够更好地接受{{ config('Game', 'NAME') }}，我们特地采用了复古模式，此模式的地图界面风格与诸位大侠印象里的夺宝中华风格相似。老玩家使用此风格，将会更有回忆感。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/6/1') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

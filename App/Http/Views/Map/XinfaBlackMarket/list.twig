@@ -1,0 +1,16 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if xinfas is not empty %}
+        {% for xinfa in xinfas %}
+            <a href="{{ url(request, xinfa.url) }}">{{ xinfa.row.name }}({{ xinfa.count }})</a>
+            <br/>
+        {% endfor %}
+    {% else %}
+        黑市还没有玩家寄卖这类心法。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/purchaseIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

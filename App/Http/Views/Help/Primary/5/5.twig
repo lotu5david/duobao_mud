@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    系统人可是很聪明的，修行比他低的或者高很多的，他都不会接受挑战
+    <br/>
+    “看起来木人不想接受你的挑战”
+    <br/>
+    如果你的修行和他差不多他就会接受挑战
+    <br/>
+    “木人接受了你的挑战。”
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/6') }}">进入战斗画面</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

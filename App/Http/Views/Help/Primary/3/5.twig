@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    譬如你想添加好友我是云，请点击「加为好友」。
+    <br/>
+    我是云 女 <a href="{{ url(request, 'Help/Primary/description/3/6') }}">加为好友</a>发消息
+    <br/>
+    我是风 男
+    <发呆1分钟> 加为好友 发消息
+    <br/>
+    当然在你收到对方消息时就可以点击「加为好友」来快速添加。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

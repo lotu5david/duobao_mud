@@ -1,0 +1,22 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你现在和{{ o_role_row.name }}交易
+    <br/>
+    <a href="{{ url(request, trade_xinfa_url) }}">交易心法</a>
+    <br/>
+    {% if transactions is empty %}
+        当前没有可交易的物品。
+        <br/>
+    {% else %}
+        请选择你要交易的物品：
+        <br/>
+        {% for transaction in transactions %}
+            <a href="{{ url(request, transaction.url) }}">{{ transaction.name }}</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if friends is not empty %}
+        {% for friend in friends %}
+            {% if friend.viewUrl is not empty %}
+                <a href="{{ url(request, friend.viewUrl) }}">{{ friend.name }}</a>
+                <a href="{{ url(request, friend.messageUrl) }}">发消息</a>
+                {# <a href="{{ url(request, friend.mailUrl) }}">写信</a> #}
+                写信
+                <br/>
+            {% else %}
+                {{ friend.name }}
+                (离线)
+                {# <a href="{{ url(request, friend.mailUrl) }}">写信</a> #}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        你还没有好友。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Contact/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

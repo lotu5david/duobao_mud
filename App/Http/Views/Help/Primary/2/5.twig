@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    精神：280/280
+    <br/>
+    精就就是读书、学习、等脑力活动所消耗的能量值，左边的数是当前值，右边的数是最大值，战斗中如果精变为0就会昏倒，通过睡觉和服药可以恢复精神当前值，当前值会随时间恢复，精神最大值会依年龄和修行的改变而变化。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

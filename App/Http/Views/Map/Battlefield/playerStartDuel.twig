@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if footprints is not empty %}
+        {% for footprint in footprints %}
+            {{ footprint }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Map/Battlefield/state') }}">查看状况</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/skill') }}">绝招</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/xinfa') }}">心法</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/surrender') }}">投降</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/escape') }}">逃跑</a>
+    <br/>
+    你对着{{ role_row.name }}说道：「在下{{ request.roleRow.name }}，特来向阁下请教。」
+    <br/>
+    {{ role_row.name }}看起来想杀死你！
+    <br/>
+    你注视着{{ role_row.name }}的行动，企图寻找机会一击成功。
+{% endblock %}

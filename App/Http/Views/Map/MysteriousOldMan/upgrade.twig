@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    成功提升{% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}最大等级为{{ role_xinfa.next_max_lv }}级
+    <br/>
+    所需要的{{ role_xinfa.money }}两白银已经从你的钱庄扣除了！
+    <br/>
+    <a href="{{ url(request, role_xinfa.upgradeUrl) }}">继续提升</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

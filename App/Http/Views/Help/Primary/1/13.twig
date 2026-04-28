@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （看，这把竹剑已经在你身上了，因为物品是有重量的，所以你的负重变成了2%，当负重大于50%打斗的时候可是会吃亏的哦，点击这件物品的链接，你可以查看它的属性并可以使用哦，还不试试？）
+    <br/>
+    负重：2%
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/14') }}">一把竹剑</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

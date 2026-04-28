@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这时你就是五岳剑派弟子，系统会给出下面提示：
+    <br/>
+    “你跪在地上向柳如烟磕了四个响头，柳如烟收你做了五岳剑派第四代弟子。”
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/5') }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

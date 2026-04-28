@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【{{ npc.name }}】：你给我这东西做什么？
+    <br/>
+    <a href="{{ url(request, role_thing.back_url) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

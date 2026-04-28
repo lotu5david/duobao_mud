@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    一{{ thing.row.unit }}{{ thing.row.name }}
+    <br/>
+    {% if thing.row.description %}
+        {{ thing.row.description }}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, pickUpUrl) }}">捡起</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    江湖中免不了的恩恩怨怨，最痛快的解决办法就是打一架，而且通过打斗也是游戏成长的一种方式。
+    <br/>
+    下面的教程将帮助你如何和玩家以及系统人物来打斗。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/2') }}">开始</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/6') }}">战斗画面</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/12') }}">玩家切磋</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

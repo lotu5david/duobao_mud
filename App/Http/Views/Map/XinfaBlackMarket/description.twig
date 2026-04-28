@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ xinfa.row.name }}
+    <br/>
+    {{ xinfa.row.description }}
+    <br/>
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

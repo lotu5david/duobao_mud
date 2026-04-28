@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [武林门派]
+    <br/>
+    武林中门派非常多，有魔教、少林、五岳剑派等。
+    <br/>
+    武林门派分为常规门派和隐藏门派。
+    <br/>
+    游戏中武功分为特殊武功和基础武功。
+    <br/>
+    基础武功是特殊武功的基础，基础武功可以通过武功书籍学习得到提升。
+    <br/>
+    特殊武功在不同的等级有不同的招式，特殊武功只能通过加入门派学习。
+    <br/>
+    新手玩家可以在长安客栈拜师加入。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

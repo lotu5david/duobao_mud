@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    船夫上下打量了你一下：客官，是要去{{ name }}吗？
+    <br/>
+    {{ message }}
+    <br/>
+    客官只需花费一两黄金，老夫就可以渡客官过去。
+    <br/>
+    <a href="{{ url(request, aboard_url) }}">上船</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

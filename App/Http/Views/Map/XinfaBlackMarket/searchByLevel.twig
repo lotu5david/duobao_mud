@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择要查找的心法等级：
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel/1') }}">四十级以下</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel/2') }}">四十一级到八十级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel/3') }}">八十一级到一百六十级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel/4') }}">一百六十一级到三百二十级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByLevel/5') }}">三百二十一级以上</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/purchaseIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

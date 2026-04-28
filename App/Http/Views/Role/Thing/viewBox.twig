@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ get_hans_number(role_thing.number) }}{{ role_thing.row.unit }}{{ role_thing.row.name }}
+    <br/>
+    {% if role_thing.row.description is not empty %}
+        {{ role_thing.row.description }}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, role_thing.openUrl) }}">开启</a>
+    {% if is_full %}(心法背包已满){% endif %}
+    <br/>
+    <a href="{{ url(request, role_thing.throwQuestionUrl) }}">丢弃</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

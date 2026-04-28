@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这样你就学会基本剑法，系统就会给出下面的提示：
+    <br/>
+    “你的基本剑法提高到二级。”
+    <br/>
+    请点击「继续」，同样的过程，我们学习特殊剑法，譬如学会回风拂柳剑
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/8') }}">继续</a>
+    <br/>
+    关于各项武功的说明请看<a href="{{ url(request, 'Help/Primary/description/4/12') }}">武功介绍</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

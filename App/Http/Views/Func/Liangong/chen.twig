@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    黑暗中，突然耳边传来“嗤嗤”的破空之声！
+    <br/>
+    原来是练功房中的机关发射出的暗器。
+    <br/>
+    不料你眼明手快，身子一侧，用手中的兵刃挡开了。
+    <br/>
+    你在这一格之中似乎对拆招卸力之技有点心得。
+    <br/>
+    你的「基本招架」进步了。
+    <br/>
+    ({{ lv }}级/{{ percent }}%)
+    <br/>
+    <a href="{{ url(request, 'Func/Liangong/chen') }}">继续练功</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

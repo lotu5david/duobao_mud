@@ -1,0 +1,20 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Thing/index') }}">随身物品</a>
+    <br/>
+    你身上带着下列疗伤药：
+    <br/>
+    {% if drugs is not empty %}
+        {% for drug in drugs %}
+            <a href="{{ url(request, drug.viewUrl) }}">
+                {{ get_hans_number(drug.number) }}{{ drug.row.unit }}{{ drug.row.name }}
+            </a>
+            <a href="{{ url(request, drug.useUrl) }}">服用</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

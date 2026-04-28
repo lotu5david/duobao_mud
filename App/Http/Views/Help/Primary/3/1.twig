@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    出门在外，应该多结交朋友，所以和别人交流就显得非常重要。
+    <br/>
+    下面的教程将帮助大家如何和玩家对话，添加好友，设置黑名单，使用论坛交流等功能。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/2') }}">交流方式-聊天系统</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/3') }}">交流方式-论坛交流</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/4') }}">交流方式-官方Q群</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/5') }}">添加好友</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/9') }}">设置黑名单</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/11') }}">发送私聊</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

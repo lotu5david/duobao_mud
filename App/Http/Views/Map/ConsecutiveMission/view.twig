@@ -1,0 +1,43 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if mission.circle == 1 or mission.circle == 4 %}
+        任务提示：这位大侠，你帮我去【{{ mission.regionName }}】的【{{ map.name }}】教训一次【{{ npc.name }}】，回来在下必有重谢！！
+    {% elseif mission.circle == 2 or mission.circle == 5 %}
+        任务提示：不知谁这么大胆，昨晚偷了我【{{ get_hans_number(mission.gemNumber) }}个{{ gem_name }}】，你去帮我如数追回，在下必有重谢！！(杀任何怪一定几率获得此物品，杀高等级或同等级怪概率较大)！！
+    {% elseif mission.circle == 3 %}
+        任务提示：这位大侠，你帮我去【{{ mission.regionName }}】的【{{ map.name }}】向【{{ npc.name }}】打听一些情报，回来在下必有重谢！！
+    {% elseif mission.circle == 6 %}
+        任务提示：这位大侠，你帮我去【{{ mission.regionName }}】的【{{ map.name }}】打探一下情报，回来后必有重谢！！
+    {% elseif mission.circle == 7 %}
+        任务提示：这位大侠，我酷爱收集天下神兵利器，你且去帮我找回一{{ thing.unit }}【{{ thing.name }}】，在下必有重谢！！！
+    {% endif %}
+    <br/>
+    {% if expired %}
+        剩余时间：0分0秒(已超时)
+    {% else %}
+        剩余时间：{{ time }}
+    {% endif %}
+    <br/>
+    {% if completed %}
+        任务状态：已完成(请尽快前往百晓生处领取奖励)
+    {% else %}
+        {% if mission.circle == 2 or mission.circle == 5 %}
+            任务状态：未完成，还差{{ gem_number }}颗
+        {% else %}
+            任务状态：未完成(请尽快完成任务)
+        {% endif %}
+    {% endif %}
+    <br/>
+    任务环数：{{ mission.times }}
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/changeQuestion') }}'">更换任务</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/changeQuestion') }}">更换任务</a> #}
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/cancelQuestion') }}'">放弃任务</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/cancelQuestion') }}">放弃任务</a> #}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

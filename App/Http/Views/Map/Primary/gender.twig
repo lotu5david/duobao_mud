@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择你的性别：
+    <br/>
+    <a href="{{ url(request, 'Map/Primary/gender/1') }}">男</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Primary/gender/2') }}">女</a>
+{% endblock %}

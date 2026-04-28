@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Manage/Mail/thing') }}">发送物品邮件</a>
+    <br/>
+    <a href="{{ url(request, 'Manage/Mail/xinfa') }}">发送心法邮件</a>
+    <br/>
+    <a href="{{ url(request, 'Manage/Mail/yuanbao') }}">发送元宝邮件</a>
+    <br/>
+    <a href="{{ url(request, 'Manage/Mail/dj') }}">发送道具邮件</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

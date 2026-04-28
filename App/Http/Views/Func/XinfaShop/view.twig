@@ -1,0 +1,26 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ xinfa.name }}
+    <br/>
+    {{ xinfa.description }}{% if xinfa.displayDescription %}……<a href="{{ url(request, xinfa.descriptionUrl) }}">
+        详细描述</a>{% endif %}
+    <br/>
+    类型: {{ xinfa.kind }}心法
+    <br/>
+    所需修行: {{ get_hans_number(xinfa.experience) }}年
+    <br/>
+    {% if xinfa.skill_id %}
+        所需技能: {{ xinfa.skill_lv }}级{{ xinfa.skill.name }}
+        <br/>
+    {% endif %}
+    门派: {{ xinfa.sect }}
+    <br/>
+    价格: {{ xinfa.price }}
+    <br/>
+    <a href="{{ url(request, xinfa.buyUrl) }}">购买</a>
+    <br/>
+    <a href="{{ url(request, 'Func/XinfaShop/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

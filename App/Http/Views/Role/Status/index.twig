@@ -1,0 +1,55 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    气血：{{ role_attrs.hp }}/{{ role_attrs.maxHp }}
+    <br/>
+    内力：{{ role_attrs.mp }}/{{ role_attrs.maxMp }}
+    <br/>
+    精神：{{ role_attrs.jingshen }}/{{ role_attrs.maxJingshen }}
+    <br/>
+    潜能：{{ role_attrs.qianneng }}/{{ role_attrs.maxQianneng }}
+    <br/>
+    修为：{{ get_hans_experience(role_attrs.experience) }}
+    <br/>
+    攻击力：{{ role_attrs.equipmentAttack }}
+    <br/>
+    防御力：{{ role_attrs.equipmentDefence }}
+    <br/>
+    闪避力：{{ role_attrs.equipmentDodge }}
+    <br/>
+    当前双倍修为剩余时间：{{ double_experience_time }}秒
+    <br/>
+    当前双倍潜能剩余时间：{{ double_qianneng_time }}秒
+    <br/>
+    {% if triple_experience_time > 0 %}
+        当前三倍修为剩余时间：{{ triple_experience_time }}秒
+        <br/>
+    {% endif %}
+    {% if triple_qianneng_time > 0 %}
+        当前三倍潜能剩余时间：{{ triple_qianneng_time }}秒
+        <br/>
+    {% endif %}
+    {% if double_xinfa_time > 0 %}
+        当前双倍心法剩余时间：{{ double_xinfa_time }}秒
+        <br/>
+    {% endif %}
+    {% if triple_xinfa_time > 0 %}
+        当前三倍心法剩余时间：{{ triple_xinfa_time }}秒
+        <br/>
+    {% endif %}
+    {% if vip_double_time > 0 %}
+        当前VIP双倍剩余时间：{{ vip_double_time }}秒
+        <br/>
+    {% endif %}
+    {% if no_kill_time > 0 %}
+        当前免死金牌剩余时间：{{ no_kill_time }}秒
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Skill/index') }}">技能配置</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Status/mp') }}">修炼内力</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

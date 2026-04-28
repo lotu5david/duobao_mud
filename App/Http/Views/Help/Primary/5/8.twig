@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    如果你的特殊招式没有和基本武功配合或者装备的武器不对，以及等级不够5级，系统就会给出下面提示
+    <br/>
+    “请到技能配置中，把该武功对应的特殊武功配合。”或者“只有该特殊功夫达到5级才能发绝招”
+    <br/>
+    如果你学会了绝招，系统就给出绝招列表，请点击「菊楼采月」
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/9') }}">菊楼采月</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

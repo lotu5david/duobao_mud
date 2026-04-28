@@ -1,0 +1,58 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if thing.is_body %}
+        {{ thing.body_name }}
+    {% else %}
+        {% if thing.thing_id == 213 %}
+            {{ get_hans_money(thing.number) }}
+        {% else %}
+            {% if thing.equipped %}□{% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}{{ thing.row.name }}
+        {% endif %}
+        <br/>
+        {% if thing.row.description is not empty %}
+            {{ thing.row.description }}
+            <br/>
+        {% endif %}
+        {% if thing.row.kind == '装备' %}
+            {% if thing.row.attack %}
+                攻击力: {{ thing.row.attack }}
+                <br/>
+            {% endif %}
+            {% if thing.row.defence %}
+                防御力: {{ thing.row.defence }}
+                <br/>
+            {% endif %}
+            {% if thing.row.dodge %}
+                闪避力: {{ thing.row.dodge }}
+                <br/>
+            {% endif %}
+            {% if thing.row.is_no_depreciation %}
+                永不磨损
+                <br/>
+            {% else %}
+                耐久度: {{ thing.durability }}/{{ thing.row.max_durability }}
+                <br/>
+                崭新度: {{ thing.statusString }}
+                <br/>
+            {% endif %}
+            {% if thing.row.is_no_drop %}
+                不可掉落
+                <br/>
+            {% endif %}
+            {% if thing.equipped %}
+                <a href="{{ url(request, thing.removeUrl) }}">取下</a>
+            {% else %}
+                <a href="{{ url(request, thing.putOnUrl) }}">装备</a>
+            {% endif %}
+            <br/>
+        {% endif %}
+    {% endif %}
+    {% if not thing.equipped %}
+        <a href="{{ url(request, thing.throwUrl) }}">丢弃</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

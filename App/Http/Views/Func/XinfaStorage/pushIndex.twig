@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if xinfas is empty %}
+        当前没有可存入仓库的心法。
+        <br/>
+    {% else %}
+        你要存入什么心法？
+        <br/>
+        {% for xinfa in xinfas %}
+            <a href="{{ url(request, xinfa.pushUrl) }}">一本{% if xinfa.private_name %}{{ xinfa.private_name }}的{% endif %}{{ xinfa.row.name }}</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Func/XinfaStorage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

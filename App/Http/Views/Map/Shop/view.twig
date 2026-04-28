@@ -1,0 +1,44 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ thing.name }}
+    <br/>
+    {% if thing.description is not empty %}
+        {{ thing.description }}
+        <br/>
+    {% endif %}
+    {% if thing.kind == '装备' %}
+        {% if thing.attack %}
+            攻击力: {{ thing.attack }}
+            <br/>
+        {% endif %}
+        {% if thing.defence %}
+            防御力: {{ thing.defence }}
+            <br/>
+        {% endif %}
+        {% if thing.dodge %}
+            闪避力: {{ thing.dodge }}
+            <br/>
+        {% endif %}
+        {% if thing.max_durability %}
+            耐久度: {{ thing.max_durability }}/{{ thing.max_durability }}
+            <br/>
+        {% endif %}
+    {% endif %}
+    价格: {{ get_hans_money(thing.money) }}
+    <br/>
+    你要购买多少{{ thing.unit }}{{ thing.name }}？
+    <form action="{{ url(request, buyUrl) }}" method="post">
+        输入数量: <input type="text" name="number" min="1" maxlength="9" size="6">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, buyAUrl) }}">一{{ thing.unit }}</a> |
+    <a href="{{ url(request, buyFiveUrl) }}">五{{ thing.unit }}</a> |
+    <a href="{{ url(request, buyTwentyUrl) }}">二十{{ thing.unit }}</a> |
+    <a href="{{ url(request, buyFiftyUrl) }}">五十{{ thing.unit }}</a>
+    <br/>
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

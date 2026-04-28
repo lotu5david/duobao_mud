@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [游戏人物]
+    <br/>
+    换而言之也就是个人状态，人物相关分为两个：
+    <br/>
+    1、身体状况：身体状况可以查看玩家的各种属性，例如：生命、内力、潜能、精神、修行等。技能配置也在这里。
+    <br/>
+    2、个人信息：个人信息里可以查看玩家的基础信息，姓名、年龄、穿戴的装备、技能等...
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这个就简单了，你就到处走吧，熟悉地图有好处的，要回到新手村很简单，点“返回首页―新手村”就回来了。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

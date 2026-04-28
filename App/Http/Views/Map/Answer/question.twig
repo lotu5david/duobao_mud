@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ question }}
+    <br/>
+    {% for answer in answers %}
+        <a href="{{ url(request, answer.url) }}">{{ answer.name }}</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Answer/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

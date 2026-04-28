@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    一封书信
+    <br/>
+    一封送给【{{ map.name }}】的【{{ npc.name }}】的书信。
+    <br/>
+    <a href="{{ url(request, role_thing.throwQuestionUrl) }}">丢弃</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

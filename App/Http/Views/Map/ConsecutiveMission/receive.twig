@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这位大侠，你帮我去【{{ mission.regionName }}】的【{{ map.name }}】教训一次【{{ npc.name }}】，回来在下必有重谢！！
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/changeQuestion') }}'">更换任务</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/changeQuestion') }}">更换任务</a> #}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

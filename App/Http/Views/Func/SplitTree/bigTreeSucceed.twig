@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你一声暴喝，一掌猛力向前拍出，震落不少树叶……
+    <br/>
+    你隐约觉得自己的基本拳脚有所进步。
+    <br/>
+    ({{ lv }}级/{{ percent }}%)
+    <br/>
+    <a href="{{ url(request, 'Func/SplitTree/splitBigTree') }}">继续劈树</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

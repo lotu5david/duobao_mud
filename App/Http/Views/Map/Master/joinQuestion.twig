@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你确定要加入{{ sect }}拜{{ npc.name }}为师吗？
+    <br/>
+    一日为师，终身为父！
+    <br/>
+    <a href="{{ url(request, joinUrl) }}">我要拜师</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">我再考虑考虑……</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

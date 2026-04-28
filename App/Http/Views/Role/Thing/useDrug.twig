@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% for message in messages %}
+        {{ message }}
+        <br/>
+    {% endfor %}
+    {% if drug.number > 1 %}
+        <a href="{{ url(request, drug.useUrl) }}">继续服用</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Thing/drug') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

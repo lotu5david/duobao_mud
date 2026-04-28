@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if experience is not empty %}
+        你共的积蓄了{{ experience }}的修行。
+    {% else %}
+        你从没有积蓄过修行。
+    {% endif %}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

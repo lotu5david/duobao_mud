@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你拿起一把钓鱼竿，开始坐在湖边的大石头上钓鱼。
+    <br/>
+    <a href="{{ url(request, 'Map/Fishing/start') }}">开始钓鱼</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

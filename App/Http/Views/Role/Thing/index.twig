@@ -1,0 +1,36 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Thing/drug') }}">疗伤药</a>
+    <br/>
+    你身上带着下列这些东西(负重:{{ weight }}%)
+    <br/>
+    {% if kind == 1 %}所有{% else %}<a href="{{ url(request, 'Role/Thing/index/1') }}">所有</a>{% endif %}
+    {% if kind == 2 %}装备{% else %}<a href="{{ url(request, 'Role/Thing/index/2') }}">装备</a>{% endif %}
+    {% if kind == 3 %}书籍{% else %}<a href="{{ url(request, 'Role/Thing/index/3') }}">书籍</a>{% endif %}
+    {% if kind == 4 %}其它{% else %}<a href="{{ url(request, 'Role/Thing/index/4') }}">其它</a>{% endif %}
+    <br/>
+    {% if things is not empty %}
+        {% for thing in things %}
+            <a href="{{ url(request, thing.viewUrl) }}">
+                {% if thing.is_body %}
+                    {{ thing.body_name }}
+                {% elseif thing.thing_id == 213 %}
+                    {{ get_hans_money(thing.number) }}
+                {% elseif thing.is_letter %}
+                    一封书信
+                {% else %}
+                    {% if thing.row.is_no_drop %}
+                        {% if thing.equipped %}□{% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}「{{ thing.row.name }}」
+                    {% else %}
+                        {% if thing.equipped %}□{% endif %}{{ get_hans_number(thing.number) }}{{ thing.row.unit }}{{ thing.row.name }}
+                    {% endif %}
+                {% endif %}
+            </a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

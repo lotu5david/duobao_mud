@@ -1,0 +1,20 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你向{{ npc.name }}请教关于{{ skill.name }}的问题。
+    <br/>
+    {% if message %}
+        {{ message }}
+        <br/>
+    {% else %}
+        你听了{{ npc.name }}的指导，似乎有些心得。
+        <br/>
+        ({{ lv }}级/{{ percent }}%)
+        <br/>
+        <a href="{{ url(request, continueUrl) }}">继续学习</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

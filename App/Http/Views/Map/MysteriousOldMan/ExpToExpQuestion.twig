@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要转化多少年的修为？你最多可以转化{{ year }}年修为。
+    <form action="{{ url(request, 'Map/MysteriousOldMan/ExpToExp') }}" method="post">
+        输入年数：<input type="text" name="year">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

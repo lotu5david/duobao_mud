@@ -1,0 +1,34 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【在线商城】
+    {% if vip > 7 %}
+        <span style="color: purple; font-weight: bolder;">[VIP{{ vip }}]</span>
+    {% elseif vip > 4 %}
+        <span style="color: red; font-weight: bolder;">[VIP{{ vip }}]</span>
+    {% elseif vip > 0 %}
+        <span style="color: orange; font-weight: bolder;">[VIP{{ vip }}]</span>
+    {% else %}
+        [VIP{{ vip }}]
+    {% endif %}
+    <br/>
+    元宝余额：{{ yuanbao }} <a href="{{ url(request, 'Role/Shop/zz') }}">赞助元宝</a>
+    <br/>
+    您可以购买以下装备：
+    <br/>
+    {% for equipment in equipments %}
+        {% if equipment.row.is_no_drop %}
+            <a href="{{ url(request, equipment.viewUrl) }}">「{{ equipment.row.name }}」（{{ equipment.price }}元宝）</a>
+        {% else %}
+            <a href="{{ url(request, equipment.viewUrl) }}">{{ equipment.row.name }}（{{ equipment.price }}元宝）</a>
+        {% endif %}
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Role/Shop/dj') }}">道具</a>
+    装备
+    <a href="{{ url(request, 'Role/Shop/xinfa') }}">心法</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

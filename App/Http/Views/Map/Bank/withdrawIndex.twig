@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    您在敝商号共存有{{ get_hans_money(balance) }}。
+    <br/>
+    选择你要取出的钱财类型！
+    <br/>
+    <a href="{{ url(request, 'Map/Bank/withdraw/1') }}">黄金</a> |
+    <a href="{{ url(request, 'Map/Bank/withdraw/2') }}">白银</a> |
+    <a href="{{ url(request, 'Map/Bank/withdraw/3') }}">铜钱</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

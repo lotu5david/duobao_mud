@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    少林是武林中的泰山北斗，武功博大精深
+    <br/>
+    少林师傅按级别分如下
+    <br/>
+    一、澄知-澄观
+    <br/>
+    二、慧洁，慧如尊者
+    <br/>
+    三、道成，道果禅师
+    <br/>
+    四、清晓，清法比丘
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/23') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

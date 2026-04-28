@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    确定要使用{{ get_hans_money(xinfa.sell_price) }}购买这本{{ xinfa.row.name }}吗？
+    <br/>
+    <a href="{{ url(request, buyUrl) }}">确定购买</a>
+    <br/>
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

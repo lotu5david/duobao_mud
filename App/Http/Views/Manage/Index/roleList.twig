@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+<form action="{{ url(request, 'Manage/Index/roleList') }}" method="post">
+    <input type="text" name="keyword" placeholder="请输入要搜索的角色名称"/><input type="submit" value="搜索">
+</form>
+    {%  for role in roleList %}
+        <a href="{{ url(request, 'Manage/Mail/thing') }}">{{role.name}}</a>（<a href="{{ url(request, role.bannedUrl) }}">禁言</a> | <a href="{{ url(request, role.unbanUrl) }}">解封</a>）
+    <br/>
+    {% endfor %}
+
+    <a href="{{ url(request, last_page) }}">上一页</a>
+    <a href="{{ url(request, next_page) }}">下一页</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

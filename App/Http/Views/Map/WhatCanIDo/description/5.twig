@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    注意名字前没有任何描述的是系统人，而有说明的是真实的玩家。可以杀系统人提高自己的等级；新手村广场有不死的木人供你“摧残”，开始可以先杀描述为“不堪一击”的人物，以后依次打不足挂齿，毫不足虑，普普通通的人。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

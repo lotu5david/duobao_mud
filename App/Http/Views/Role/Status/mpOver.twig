@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你坐下来运气用功，一股内息开始在体内流动。
+    <br/>
+    当你的内息遍布全身经脉时却没有功力提升的迹象，似乎内力修为已经遇到了瓶颈！
+    <br/>
+    <a href="{{ url(request, 'Role/Status/mpPost/1') }}">继续修炼</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Status/mp') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

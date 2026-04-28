@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （点击页面下方的“状态/选项”链接，你将看到这样的界面，请选择身体状况或者个人信息察看相关介绍。菜单篇将会对其他菜单做详细介绍。）
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">身体状况</a>
+    <br/>
+    任务提示
+    <br/>
+    随身物品
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/11') }}">个人信息</a>
+    <br/>
+    在线交流
+    <br/>
+    瞬间移动
+    <br/>
+    夺宝论坛
+    <br/>
+    游戏帮助
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

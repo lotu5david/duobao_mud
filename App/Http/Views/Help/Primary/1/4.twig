@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    (这里你看到的就是在这个场景中的人物了，如果是玩家，你就可以和他说话互动交流哦。点击一下柳如烟，看看会有什么？)
+    <br/>
+    长安客栈
+    <br/>
+    江湖百晓生
+    <br/>
+    清法比丘
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/5') }}">柳如烟</a>
+    <br/>
+    无名乞丐
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

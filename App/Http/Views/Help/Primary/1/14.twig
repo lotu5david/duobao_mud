@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （装备的攻击力可以提高打斗中对敌人的伤害，防御力可以减少敌人打中你时的伤害。装备都会有耐久度，左边数字是现在耐久度，右边是最大耐久度，打斗时装配过的武器耐久度会下降，当下降到最大值一半的时候，武器的攻击力和防御力会下降，这时候这件装备就需要去修理了。扔弃链接会把这个物品仍在当前场景的地上，赶快装配上吧。）
+    <br/>
+    一把竹剑
+    <br/>
+    这是一把练习剑法用的竹剑。
+    <br/>
+    攻击力：2
+    <br/>
+    防御力：0
+    <br/>
+    耐久度：316/316
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/15') }}">装配</a>
+    <br/>
+    丢弃
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

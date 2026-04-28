@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if things is empty %}
+        你的身上没有需要修理的装备。
+        <br/>
+    {% else %}
+        你身上可以修理的东西：
+        <br/>
+        {% for thing in things %}
+            <a href="{{ url(request, thing.questionUrl) }}">□一{{ thing.row.unit }}{{ thing.row.name }}</a>
+            （耐久{{ thing.durability }}/{{ thing.row.max_durability }}）
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你对{{ role_skill.row.name }}的了解得到了提升。
+    <br/>
+    {{ role_skill.row.name }}({{ lv }}级/{{ percent }}%)
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

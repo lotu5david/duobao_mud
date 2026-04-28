@@ -1,0 +1,105 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if broadcasts is not empty %}
+        {% for broadcast in broadcasts %}
+            {% if broadcast.kind == 6 %}
+                {{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 4 %}
+                【<a href="{{ url(request, 'Role/Chat/jianghu') }}">江湖</a>】{{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 1 %}
+                【<a href="{{ url(request, 'Role/Chat/public') }}">公共</a>】<a
+                    href="{{ url(request, broadcast.url) }}">{{ broadcast.name }}</a>对大家说：{{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 8 %}
+                【交易】{{ broadcast.content }}
+                <br/>
+                <a href="{{ url(request, broadcast.view_url) }}">查看物品</a>
+                {#                <a href="{{ url(request, broadcast.consent_url) }}">同意交易</a> #}
+                {#                <a href="{{ url(request, broadcast.refuse_url) }}">拒绝交易</a> #}
+                <br/>
+            {% elseif broadcast.kind == 9 %}
+                【赠与】{{ broadcast.content }}
+                <br/>
+                <a href="{{ url(request, broadcast.view_url) }}">查看物品</a>
+                {#                <a href="{{ url(request, broadcast.consent_url) }}">接受赠与</a> #}
+                {#                <a href="{{ url(request, broadcast.refuse_url) }}">拒绝赠与</a> #}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if come_footprints is not empty %}
+        {% for come_footprint in come_footprints %}
+            {{ come_footprint }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if map_messages is not empty %}
+        {% for map_message in map_messages %}
+            {{ map_message }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if messages is not empty %}
+        {% for message in messages %}
+            {{ message }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {{ map.name }}
+    <br/>
+    {% if actions is not empty %}
+        {% for action in actions %}
+            <a href="{{ url(request, action.url) }}">{{ action.name }}</a>{% if not loop.last %} |{% endif %}
+        {% endfor %}
+        <br/>
+    {% endif %}
+    {% if chars is not empty %}
+        你遇到了<a
+            href="{{ url(request, 'Map/View/index') }}">{% for char in chars %}{% if loop.index <= 15 %}{{ char.name }}{% if not loop.last and loop.index < 15 %},{% endif %}{% endif %}{% if loop.index is same as 16 %}等{% endif %}{% endfor %}</a>
+        <br/>
+    {% endif %}
+    {% if things is not empty %}
+        这里有<a
+            href="{{ url(request, 'Map/Thing/index') }}">{% for thing in things %}{% if loop.index <= 15 %}{{ thing }}{% if not loop.last and loop.index < 15 %},{% endif %}{% endif %}{% if loop.index is same as 16 %}等{% endif %}{% endfor %}</a>
+        <br/>
+    {% endif %}
+    请选择你的行走方向
+    <br/>
+    {% if north %}
+        北：<a href="{{ url(request, north.moveUrl) }}">{{ north.name }}↑</a>
+        <br/>
+    {% endif %}
+    {% if west %}
+        西：<a href="{{ url(request, west.moveUrl) }}">{{ west.name }}←</a>
+        <br/>
+    {% endif %}
+    {% if east %}
+        东：<a href="{{ url(request, east.moveUrl) }}">{{ east.name }}→</a>
+        <br/>
+    {% endif %}
+    {% if south %}
+        南：<a href="{{ url(request, south.moveUrl) }}">{{ south.name }}↓</a>
+        <br/>
+    {% endif %}
+    {% if leave_footprints is not empty %}
+        {% for leave_footprint in leave_footprints %}
+            {{ leave_footprint }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if descriptions is iterable %}
+        {% for desc in descriptions %}{% if desc is iterable %}<a
+            href="{{ url(request, desc.url) }}">{{ desc.name }}</a>{% else %}{{ desc | raw }}{% endif %}{% endfor %}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">状态/选项</a>
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">我能做什么</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">环顾四方</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

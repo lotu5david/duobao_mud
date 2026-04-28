@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    修行：二十五天
+    <br/>
+    修行就是你的武学修养，修行值会影响到你能学到的最高武功等级，及生命和精神的最大值以及战斗时的攻击力，防御力和躲避力。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    内力：0/0
+    <br/>
+    内力是内功所赋予的特殊能量，有许多用途。左边的数是当前值，右边的数是最大值，战斗中使用特殊招式会降低内力当前值，如果内力不够将不能使用特殊招式，最大值可以通过上一页面中的修炼内力得到提高。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

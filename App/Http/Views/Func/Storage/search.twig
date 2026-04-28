@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if things is empty %}
+        没有搜索到任何物品。
+        <br/>
+    {% else %}
+        您要取出以下哪些物品？
+        <br/>
+        {% for thing in things %}
+            <a href="{{ url(request, thing.viewUrl) }}">一{{ thing.row.unit }}{{ thing.row.name }}</a> <a
+                href="{{ url(request, thing.popUrl) }}">取出</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Func/Storage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

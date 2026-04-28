@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你将开始一段绝美的传奇故事。你喜欢的女子萧萧被一个神秘人劫走了，从新手村广场往西走3步到朱雀大街，往北走1步到长安广场，再往西走一步到白虎大街，那里有个流氓，他知道一些消息，与他对话开始这段传奇吧，如果他不在，可以耐心等候一段时间，他会重新出现。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

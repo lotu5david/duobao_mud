@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if role_equipment.row.is_no_drop %}
+        你走到石壁前，拿起「{{ role_equipment.row.name }}」，随手向石壁刺了过去！
+    {% else %}
+        你走到石壁前，拿起{{ role_equipment.row.name }}，随手向石壁刺了过去！
+    {% endif %}
+    <br/>
+    结果只听一声闷哼，你被石壁的反弹力震得眼前一黑……
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

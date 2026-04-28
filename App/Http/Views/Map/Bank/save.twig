@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    您现在身上共有{{ get_hans_money(bag_money) }}。
+    <br/>
+    你要存入多少{{ unit }}？
+    <br/>
+    输入数量：
+    <form action="{{ url(request, savePostUrl) }}" method="post">
+        <input type="text" name="number" placeholder="请输入数量" min="1" maxlength="9">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Bank/saveIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

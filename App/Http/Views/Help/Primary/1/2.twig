@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （这里就是长安客栈的场景，你可以点击该场景中的各个链接了解它们的作用。）
+    <br/>
+    长安客栈
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/3') }}">睡觉</a>
+    <br/>
+    你遇到了<a href="{{ url(request, 'Help/Primary/description/1/4') }}">江湖百晓生、清法比丘、柳如烟和无名乞丐</a>
+    <br/>
+    请选择你的行走方向：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/10') }}">西：朱雀大街←</a>
+    <br/>
+    长安客栈是江湖人物出没的地方。三大门派都派人来这里争夺新人，拜师可以找柳如烟、清法比丘、无名乞丐。在江湖百晓生那里可以领任务。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/16') }}">状态/选项</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/17') }}">环顾四方</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

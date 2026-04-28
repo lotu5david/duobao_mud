@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择要查找的心法类型：
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByKind/1') }}">攻击心法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByKind/2') }}">生命心法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchByKind/3') }}">内功心法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/purchaseIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

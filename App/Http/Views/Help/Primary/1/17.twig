@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    察看的用途是刷新当前场景，这样你就可以看到当前场景中来了哪些人，地上有没有出现新的物品。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

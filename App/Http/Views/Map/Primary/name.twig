@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你第一次进入江湖，给自己取一个响亮的名字吧。
+    <br/>
+    名字为2~6位简体中文，且不得与NPC或其他玩家重复！
+    <br/>
+    {% if message %}
+        {{ message }}
+    {% endif %}
+    <form action="{{ url(request, 'Map/Primary/name') }}" method="post">
+        <input type="text" name="name">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

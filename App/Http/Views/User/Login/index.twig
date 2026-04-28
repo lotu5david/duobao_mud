@@ -1,0 +1,32 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
+    <br/>
+    万人在线的中国第一手机网游，
+    <br />
+    这里有酒、有剑、有女人。
+    <br />
+    有激情、有杀戮，这里就是手机上的江湖。
+    <br />
+    {% if message is not empty %}
+        <span style="color: #ff0000;">{{ message }}</span>
+        <br/>
+    {% endif %}
+    <form action="" method="post">
+        用户名:
+        <br/>
+        <label>
+            <input type="text" name="username">
+        </label>
+        <br/>
+        密码:
+        <br/>
+        <label>
+            <input type="password" name="password">
+        </label>
+        <br/>
+        <input type="submit" value="登录">
+    </form>
+    没有账号?&nbsp;<a href="reg">点击注册</a>
+{% endblock %}

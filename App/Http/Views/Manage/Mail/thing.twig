@@ -1,0 +1,32 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    发送物品邮件：
+    <br/>
+    <form method="post" action="{{ url(request, post_url) }}">
+        玩家名字（不能是无名氏，必须完全正确，不然无法送达，留空则发给全服玩家）：
+        <br/>
+        <input type="text" name="name">
+        <br/>
+        内容（10000字以内，可以留空）：
+        <br/>
+        <textarea name="content"></textarea>
+        <br/>
+        物品：
+        <br/>
+        <select name="id">
+            {% for thing in things %}
+                <option value="{{ thing.id }}">{{ thing.name }}</option>
+            {% endfor %}
+        </select>
+        <br/>
+        数量（1-99999999，不可叠加物品请勿填入过大的数字，可能会引起服务器崩溃）：
+        <br/>
+        <input type="text" name="number" value="1">
+        <br/>
+        <input type="submit" value="确认">
+    </form>
+    <a href="{{ url(request, 'Manage/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

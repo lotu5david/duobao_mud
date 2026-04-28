@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [装备耐久/修理]
+    <br/>
+    每件装备都拥有耐久度，装备越高级基础耐久度越高，穿戴装备战斗会消耗装备的耐久度。耐久度为0将无法再使用，此时就需要修理装备。
+    <br/>
+    每修理一次后最大耐久都会掉一定比例，当最大耐久为0就不能修理了。
+    <br/>
+    [不掉特效装备]
+    <br/>
+    高级装备拥有不掉特效，被击杀后不会掉落。但是一样有耐久，修理后也会掉最大耐久的。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

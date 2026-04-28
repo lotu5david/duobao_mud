@@ -1,0 +1,49 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Index/index') }}">修改个人设定</a>
+    <a href="{{ url(request, 'Role/Info/save') }}">个人数据存盘</a>
+    <br/>
+    {{ role_title }}{{ role_row.name }}
+    <br/>
+    红名值：0
+    <br/>
+    杀人数：0
+    <br/>
+    被杀数：0
+    <br/>
+    江湖名声：0
+    <br/>
+    你生得粉面朱唇，身姿俊俏， 风流倜傥。
+    <br/>
+    你看起来{{ get_hans_number(role_age) }}岁。
+    <br/>
+    你的武功看起来好像{{ wugong_description }}，{{ attack_description }}。
+    <br/>
+    你{{ status_description }}。
+    <br/>
+    {% if equipments is not empty %}
+        你身上带有：
+        <br/>
+        {% for equipment in equipments %}
+            {% if equipment.is_no_drop %}
+                □「{{ equipment.name }}」
+                <br/>
+            {% else %}
+                □{{ equipment.name }}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if skill_status is not empty %}
+        技能有效等级：
+        <br/>
+        {% for status in skill_status %}
+            {{ status.base_skill_name }}{% if status.sect_skill_name is not empty %}（{{ status.sect_skill_name }}）{% endif %}：{{ status.comprehensive_lv }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

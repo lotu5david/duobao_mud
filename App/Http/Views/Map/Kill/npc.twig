@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if npc %}
+        {% if come_footprints is not empty %}
+            {% for come_footprint in come_footprints %}
+                {{ come_footprint }}
+                <br/>
+            {% endfor %}
+        {% endif %}
+        <a href="{{ url(request, 'Map/Battlefield/npc') }}">查看状况</a>
+        <a href="{{ url(request, 'Map/Battlefield/skill') }}">特殊攻击</a>
+        <a href="{{ url(request, 'Map/Battlefield/xinfa') }}">心法攻击</a>
+        <a href="{{ url(request, 'Map/Battlefield/surrender') }}">投降</a>
+        <a href="{{ url(request, 'Map/Battlefield/escape') }}">逃跑</a>
+        <br/>
+        {{ npc.name }}对着你喝道：「{% if request.roleRow.gender == '男' %}臭贼{% else %}小贱人{% endif %}！今日不是你死就是我活！」
+        <br/>
+        {{ npc.name }}看起来想杀死你！
+        <br/>
+        你注视着{{ npc.name }}的行动，企图寻找机会一击成功。
+    {% else %}
+        人物已经消失。
+        <br/>
+        <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【{{ config('Game', 'NAME') }}】
+    <br/>
+    基础教程：
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/1') }}">指南</a> |
+    <a href="{{ url(request, 'Help/Index/description/2') }}">货币</a> |
+    <a href="{{ url(request, 'Help/Index/description/3') }}">装备</a> |
+    <a href="{{ url(request, 'Help/Index/description/4') }}">人物</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/5') }}">任务</a> |
+    <a href="{{ url(request, 'Help/Index/description/6') }}">门派</a> |
+    <a href="{{ url(request, 'Help/Index/description/7') }}">帮派</a> |
+    <a href="{{ url(request, 'Help/Index/description/8') }}">交流</a>
+    <br/>
+    ========
+    <br/>
+    高级教程：
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/9') }}">关于基础武功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/10') }}">关于特殊武功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/11') }}">关于提升武功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/12') }}">关于武功秘籍</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/13') }}">关于武功评价</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/description/14') }}">关于装备其他</a>
+    <br/>
+    ========
+    <br/>
+    入门教程：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">游戏入门指导</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

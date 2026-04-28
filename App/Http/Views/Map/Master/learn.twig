@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ npc.name }}一共会下列{{ get_hans_number(number) }}种技能：
+    <br/>
+    {% for skill in skills %}
+        <a href="{{ url(request, skill.learnUrl) }}">{{ skill.row.name }}{{ skill.skill_lv }}级(0%)</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

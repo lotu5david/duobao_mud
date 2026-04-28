@@ -1,0 +1,46 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【{{ npc_title }}】{{ npc_row.name }}
+    <br/>
+    {{ npc_row.description }}
+    <br/>
+    {{ npc_row.appearance }}
+    <br/>
+    {{ ta }}看起来{{ get_hans_number(npc_age) }}多岁。
+    <br/>
+    {{ ta }}的武功看起来好像{{ wugong_description }}，{{ attack_description }}。
+    <br/>
+    {{ ta }}{{ status_description }}。
+    <br/>
+    {% if equipments is not empty %}
+        {{ ta }}身上带有：
+        <br/>
+        {% for equipment in equipments %}
+            {% if equipment.is_no_drop %}
+                □「{{ equipment.name }}」
+                <br/>
+            {% else %}
+                □{{ equipment.name }}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if actions is not empty %}
+        {% for action in actions %}
+            <a href="{{ url(request, action.url) }}">{{ action.name }}</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if qfl is not empty %}<a href="{{ url(request, qfl.url) }}">{{ qfl.name }}</a>{% else %}<a
+        href="{{ url(request, dialogue_url) }}">对话</a>{% endif %} | <a href="{{ url(request, give_url) }}">给予</a>
+    <br/>
+
+
+    <a href="{{ url(request, kill_url) }}">杀戮</a> | <a href="{{ url(request, duel_url) }}">切磋</a>
+    <br/>
+
+    <a href="{{ url(request, 'Map/View/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

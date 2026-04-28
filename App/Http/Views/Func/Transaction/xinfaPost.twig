@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    现在你欲以{{ price }}的价格卖给{{ o_role_row.name }}一本{{ role_xinfa.row.name }}。
+    <br/>
+    等待{{ o_role_row.name }}回应
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

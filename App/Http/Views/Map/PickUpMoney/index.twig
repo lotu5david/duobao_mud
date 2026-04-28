@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ message }}
+    <br/>
+    {% if notFound %}
+        <a href="{{ url(request, 'Map/PickUpMoney/index') }}">继续找</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

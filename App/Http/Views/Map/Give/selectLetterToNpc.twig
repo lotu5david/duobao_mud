@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    多谢这位小兄弟帮忙，这是给你的奖励。
+    <br/>
+    你得到了{{ role_thing.experience }}修行，{{ role_thing.qianneng }}点潜能。
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

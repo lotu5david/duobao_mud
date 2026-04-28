@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你把我是云加为了好友
+    <br/>
+    这样以后你想找我是云聊天，就可以从好友列表中点击聊天，就像QQ一样。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/7') }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

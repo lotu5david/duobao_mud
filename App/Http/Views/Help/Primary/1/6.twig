@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    柳如烟是五岳派的师傅，所以就会有拜师的链接，拜师相关内容学艺篇会有详细说明。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/5') }}">返回人物信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你真的要放弃当前的任务吗？连续任务环数会被清零。
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/cancel') }}'">放弃</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/cancel') }}">放弃</a> #}
+    <br/>
+    <a href="{{ url(request, 'Map/ConsecutiveMission/view') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

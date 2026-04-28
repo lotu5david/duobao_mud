@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    技能配置菜单允许你将特殊武功跟基本武功相配合，增加相应的功效，学艺篇会对这个菜单做详细说明。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

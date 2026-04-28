@@ -1,0 +1,54 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if broadcasts is not empty %}
+        {% for broadcast in broadcasts %}
+            {% if broadcast.kind == 6 %}
+                {{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 4 %}
+                【江湖】{{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 1 %}
+                【公共】{{ broadcast.name }}对大家说：{{ broadcast.content }}
+                <br/>
+            {% elseif broadcast.kind == 8 %}
+                【交易】{{ broadcast.content }}
+                <br/>
+                <a href="{{ url(request, broadcast.view_url) }}">查看物品</a>
+{#                <a href="{{ url(request, broadcast.consent_url) }}">同意交易</a>#}
+{#                <a href="{{ url(request, broadcast.refuse_url) }}">拒绝交易</a>#}
+                <br/>
+            {% elseif broadcast.kind == 9 %}
+                【赠与】{{ broadcast.content }}
+                <br/>
+                <a href="{{ url(request, broadcast.view_url) }}">查看物品</a>
+{#                <a href="{{ url(request, broadcast.consent_url) }}">接受赠与</a>#}
+{#                <a href="{{ url(request, broadcast.refuse_url) }}">拒绝赠与</a>#}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if footprints is not empty %}
+        {% for footprint in footprints %}
+            {{ footprint }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Map/Battlefield/state') }}">查看状况</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/skill') }}">绝招</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/xinfa') }}">心法</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/surrender') }}">投降</a> | 
+    <a href="{{ url(request, 'Map/Battlefield/escape') }}">逃跑</a>
+    <br/>
+    你{{ status }}。
+    {% if messages is not empty %}
+        {% for message in messages %}
+            <br/>
+            {{ message }}
+        {% endfor %}
+    {% elseif object is not empty %}
+        <br/>
+        你注视着{{ object.name }}的行动，企图寻找机会一击成功。
+    {% endif %}
+{% endblock %}

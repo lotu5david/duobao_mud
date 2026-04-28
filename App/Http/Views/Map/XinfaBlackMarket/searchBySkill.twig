@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择查找类型：
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/1') }}">基本剑法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/2') }}">基本刀法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/3') }}">基本拳脚</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/4') }}">基本轻功</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/5') }}">基本招架</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySkill/6') }}">基本内功</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/purchaseIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

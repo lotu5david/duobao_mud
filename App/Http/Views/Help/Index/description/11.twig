@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [关于提升武功]
+    <br/>
+    提升武功需要修为和潜能点，这个可以通过任务或者战斗来获得。
+    <br/>
+    新手玩家可以先和武林信使对话送信修行获得修为和潜能来升级武功，也可以和春花，木人战斗来提升自己，也可以在镜湖钓鱼提示实力。
+    <br/>
+    后面可以通过和不同级别的游戏人物战斗来提升自己的实力。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

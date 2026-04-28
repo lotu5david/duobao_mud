@@ -1,0 +1,32 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ dj.name }}
+    <br/>
+    {{ dj.description }}
+    <br/>
+    {{ dj.status }}
+    <br/>
+    特效：不可掉落
+    <br/>
+    特效：不可丢弃
+    <br/>
+    特效：不可交易
+    <br/>
+    特效：不可给予
+    <br/>
+    你要购买多少{{ dj.unit }}{{ dj.name }}？
+    <form action="{{ url(request, dj.buyQuestionUrl) }}" method="post">
+        输入购买数量：<input type="number" name="number" min="1" maxlength="9" size="6">
+        <br/>
+        <input type="submit" value="购买">
+    </form>
+    <a href="{{ url(request, dj.buyOneQuestionUrl) }}">一{{ dj.unit }}</a> |
+    <a href="{{ url(request, dj.buyFiveQuestionUrl) }}">五{{ dj.unit }}</a> |
+    <a href="{{ url(request, dj.buyTenQuestionUrl) }}">十{{ dj.unit }}</a> |
+    <a href="{{ url(request, dj.buyFiftyQuestionUrl) }}">五十{{ dj.unit }}</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Shop/dj') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

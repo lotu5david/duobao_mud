@@ -1,0 +1,35 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if equipment.row.is_no_drop %}
+        「{{ equipment.row.name }}」
+    {% else %}
+        {{ equipment.row.name }}
+    {% endif %}
+    <br/>
+    {{ equipment.row.description }}
+    <br/>
+    {% if equipment.row.attack %}
+        攻击力: {{ equipment.row.attack }}
+        <br/>
+    {% endif %}
+    {% if equipment.row.defence %}
+        防御力: {{ equipment.row.defence }}
+        <br/>
+    {% endif %}
+    {% if equipment.row.dodge %}
+        闪避力: {{ equipment.row.dodge }}
+        <br/>
+    {% endif %}
+    耐久度: {{ equipment.row.max_durability }}
+    <br/>
+    {% if equipment.row.is_no_drop %}
+        不可掉落
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, equipment.buyUrl) }}">购买</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Shop/equipment') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

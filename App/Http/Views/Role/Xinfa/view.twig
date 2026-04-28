@@ -1,0 +1,49 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if message %}
+        {{ message }}
+        <br/>
+    {% endif %}
+    {% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}
+    <br/>
+    {{ description }}{% if displayDescription %}……<a href="{{ url(request, descriptionUrl) }}">详细描述</a>{% endif %}
+    <br/>
+    类型: {{ role_xinfa.row.kind }}心法
+    <br/>
+    所需修行: {{ get_hans_number(role_xinfa.row.experience) }}年
+    <br/>
+    {% if role_xinfa.row.skill_id %}
+        所需技能: {{ role_xinfa.row.skill_lv }}级{{ role_xinfa.skill.name }}
+        <br/>
+    {% endif %}
+    门派: {{ role_xinfa.sect }}
+    <br/>
+    经验: {{ role_xinfa.experience }}/{{ role_xinfa.need_experience }}
+    <br/>
+    等级: {{ role_xinfa.lv }}
+    <br/>
+    最大等级: {{ role_xinfa.max_lv }}
+    <br/>
+    {% if role_xinfa.equipped %}
+        <a href="{{ url(request, unPutOnUrl) }}">卸下</a>
+        <br/>
+    {% else %}
+        <a href="{{ url(request, putOnUrl) }}">装配</a>
+        <br/>
+    {% endif %}
+    {% if role_xinfa.practiced %}
+        <a href="{{ url(request, unPracticeUrl) }}">停修</a>
+        <br/>
+    {% else %}
+        <a href="{{ url(request, practiceUrl) }}">修炼</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, privateQuestionUrl) }}">私有化</a>
+    <br/>
+    <a href="{{ url(request, throwQuestionUrl) }}">丢弃</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Xinfa/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

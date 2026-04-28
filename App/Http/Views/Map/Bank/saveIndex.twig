@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    您现在身上共有{{ get_hans_money(bag_money) }}。
+    <br/>
+    选择你要存入的钱财类型！
+    <br/>
+    <a href="{{ url(request, 'Map/Bank/save/1') }}">黄金</a> |
+    <a href="{{ url(request, 'Map/Bank/save/2') }}">白银</a> |
+    <a href="{{ url(request, 'Map/Bank/save/3') }}">铜钱</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

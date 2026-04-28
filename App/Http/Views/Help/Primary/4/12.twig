@@ -1,0 +1,22 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    游戏中的武功分为基本武功和特殊武功，下面为你详细介绍
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/13') }}">基本武功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/20') }}">特殊武功</a>
+    <br/>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/10') }}">武功配合</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/21') }}">有效等级</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/22') }}">使用武功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

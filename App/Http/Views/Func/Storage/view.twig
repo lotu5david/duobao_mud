@@ -1,0 +1,35 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    一{{ thing.row.unit }}{{ thing.row.name }}
+    <br/>
+    {{ thing.row.description }}
+    <br/>
+    {% if thing.row.kind == '装备' %}
+        {% if thing.row.attack %}
+            攻击力: {{ thing.row.attack }}
+            <br/>
+        {% endif %}
+        {% if thing.row.defence %}
+            防御力: {{ thing.row.defence }}
+            <br/>
+        {% endif %}
+        {% if thing.row.dodge %}
+            闪避力: {{ thing.row.dodge }}
+            <br/>
+        {% endif %}
+        耐久度: {{ thing.durability }}/{{ thing.row.max_durability }}
+        <br/>
+        崭新度: {{ thing.statusString }}
+        <br/>
+        {% if thing.row.is_no_drop %}
+            特效：不可掉落
+            <br/>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url(request, thing.popUrl) }}">取出</a>
+    <br/>
+    <a href="{{ url(request, 'Func/Storage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

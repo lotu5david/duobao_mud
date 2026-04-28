@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
+    <br/>
+    天下英雄出我辈，一入江湖岁月催。
+    <br/>
+    皇图霸业谈笑间，不胜人生一场醉。
+    <br/>
+    <span style="color: #ff0000; font-weight: bold;">{{ username }}</span>，欢迎您回来！
+    <br/>
+    ========
+    <br/>
+    <a href="{% if request.roleRow.plot == 1 %}{{ url(request, 'User/Center/index') }}{% else %}{{ url(request, 'User/Plot/step/1') }}{% endif %}">进入首页</a>
+    <br/>
+    ========
+    <br/>
+    QQ群：<a href="{{ config('Game', 'QQ_GROUP_LINK') }}">{{ config('Game', 'QQ_GROUP') }}</a>
+    <br/>
+    网址：<a href="{{ config('Game', 'ADDRESS') }}">{{ config('Game', 'ADDRESS') }}</a>
+{% endblock %}

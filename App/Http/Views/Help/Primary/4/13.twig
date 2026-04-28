@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    基本武功就是你的某项武功的除却招式之外的部分，目前游戏中有以下几种基本武功，点击下列武功名称，可以具体了解该项武功。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/14') }}">基本轻功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/15') }}">基本内功</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/16') }}">拆招卸力</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/17') }}">基本拳脚</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/18') }}">基本剑法</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/19') }}">基本刀法</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/12') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    买大买小，买定离手喽~
+    <br/>
+    <a href="{{ url(request, 'Func/Gambling/select/1') }}">押大</a> |
+    <a href="{{ url(request, 'Func/Gambling/select/2') }}">押小</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

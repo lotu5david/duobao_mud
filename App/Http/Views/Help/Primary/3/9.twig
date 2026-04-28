@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    现在如果我是云对你说话，你就收到下面的信息。
+    <br/>
+    （20：00）【好友】我是云：哈哈 回复 加为好友 加入黑名单
+    <br/>
+    点击回复就能给我是云回复，点击加为好友就能把她加为好友，点击加入黑名单就像QQ一样屏蔽我是云发给你的消息。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/10') }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

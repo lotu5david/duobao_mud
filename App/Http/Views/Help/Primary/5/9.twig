@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    因为特殊招式威力比普通招式大，所以消耗自然大，如果你内力或者精神不济也不能使用绝招，如果成功系统就会给出下面提示
+    <br/>
+    你左手一挥，一招「菊楼采月」右手点向木人面门，结果只听「砰」地一声，木人退了两步！
+    <br/>
+    木人已经命在旦夕似乎一阵风也能要了它的命。
+    <br/>
+    你的修行上升了。
+    <br/>
+    你的潜能上升了。
+    <br/>
+    你杀死了木人，得到七天九时辰修行，二点潜能。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/10') }}">战斗结束</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

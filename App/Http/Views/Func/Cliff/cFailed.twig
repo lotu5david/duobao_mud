@@ -1,0 +1,7 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ message | raw }}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/delivery/161') }}">环顾四周</a>
+{% endblock %}

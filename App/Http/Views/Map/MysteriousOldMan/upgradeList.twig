@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你身上带著下列这些心法：
+    <br/>
+    点击你要提升等级的心法
+    <br/>
+    {% for role_xinfa in role_xinfas %}
+        <a href="{{ url(request, role_xinfa.upgradeQuestionUrl) }}">{% if role_xinfa.practiced %}*{% endif %}{% if role_xinfa.equipped %}#{% endif %}{% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

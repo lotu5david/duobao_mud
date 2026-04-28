@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这位大侠，更换任务需要一两黄金，你确定要更换吗？(将直接从你的钱庄账户里扣除。)
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/change') }}'">确定更换</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/change') }}">确定更换</a> #}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

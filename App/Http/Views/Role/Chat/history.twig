@@ -1,0 +1,42 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Chat/public') }}">刷新</a> |
+    <a href="{{ url(request, 'Role/Chat/index') }}">切换频道</a>
+    <br/>
+    【公共聊天频道】
+    <br/>
+    {% if message %}
+        {{ message }}
+        <br/>
+    {% endif %}
+    发言：
+    <form action="{{ url(request, 'Role/Chat/publicSend') }}" method="post">
+        <label>
+            <textarea rows="3" cols="18" name="content"></textarea>
+        </label>
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    {% if chat_logs is not empty %}
+        {% for chat_log in chat_logs %}
+            {% if chat_log.online %}
+                ({{ chat_log.date_time }})<a
+                    href="{{ url(request, chat_log.viewUrl) }}">{{ chat_log.sender }}</a>对大家说: {{ chat_log.content }}
+                <br/>
+            {% else %}
+                ({{ chat_log.date_time }}){{ chat_log.sender }}对大家说: {{ chat_log.content }}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        公共聊天频道空空如也。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, last_page) }}">上一页</a>
+    <a href="{{ url(request, next_page) }}">下一页</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Chat/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

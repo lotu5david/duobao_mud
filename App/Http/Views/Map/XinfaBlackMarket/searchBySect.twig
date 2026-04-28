@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    请选择查找的心法门派：
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySect/1') }}">魔教</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySect/2') }}">少林派</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySect/3') }}">五岳剑派</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/searchBySect/0') }}">普通百姓</a>
+    <br/>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/purchaseIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

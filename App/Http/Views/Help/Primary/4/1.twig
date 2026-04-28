@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    如果你想闯荡江湖，没点武功恐怕很难，所以拜师学艺是一般的途径。
+    <br/>
+    下面我们将一步步教你如何拜师学艺<a href="{{ url(request, 'Help/Primary/description/4/2') }}">开始</a>
+    <br/>
+    本游戏中有多种武功，具体可以看<a href="{{ url(request, 'Help/Primary/description/4/12') }}">武功介绍</a>
+    <br/>
+    本游戏中共有三个基础门派，具体可以看<a href="{{ url(request, 'Help/Primary/description/4/23') }}">门派介绍</a>
+    <br/>
+    除了基础门派外游戏中还有不少隐藏特殊门派，具体需要玩家自行探索。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

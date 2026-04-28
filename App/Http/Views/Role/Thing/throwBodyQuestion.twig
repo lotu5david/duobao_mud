@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要丢弃{{ role_thing.body_name }}吗？
+    <br/>
+    <a href="{{ url(request, role_thing.throwUrl) }}">确定丢弃</a>
+    <br/>
+    <a href="{{ url(request, role_thing.backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

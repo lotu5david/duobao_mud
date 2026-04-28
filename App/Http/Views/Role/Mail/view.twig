@@ -1,0 +1,26 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    时间：{{ mail.time }}
+    <br/>
+    内容：
+    <br/>
+    {{ mail.content }}
+    <br/>
+    {% if mail.kind != '无' %}
+        附件：
+        <br/>
+        {{ mail.enclosure }}
+        <br/>
+        {% if mail.state == 1 %}
+            <a href="{{ url(request, receive_url) }}">领取</a>
+            <br/>
+        {% else %}
+            已领取
+            <br/>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/Mail/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

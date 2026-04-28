@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （这时候战斗中竹剑就会提高你的攻击力，返回场景看看其他的功能把。）
+    <br/>
+    你拿出一把竹剑当作武器。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/10') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

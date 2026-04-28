@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你想好要叛离师门了吗？
+    <br/>
+    叛师会受到门派技能降低一半的惩罚！
+    <br/>
+    <a href="{{ url(request, leaveUrl) }}">我要叛师</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">我再考虑考虑……</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

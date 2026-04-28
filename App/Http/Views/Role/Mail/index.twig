@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if mails is not empty %}
+        {% for mail in mails %}
+            <a href="{{ url(request, mail.viewUrl) }}">{{ mail.title }}({{ mail.time }})</a>
+            <br/>
+        {% endfor %}
+    {% else %}
+        没有任何邮件。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, last_page) }}">上一页</a>
+    <a href="{{ url(request, next_page) }}">下一页</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Contact/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

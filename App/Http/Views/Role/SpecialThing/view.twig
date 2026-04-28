@@ -1,0 +1,34 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ get_hans_number(dj.number) }}{{ dj.row.unit }}{{ dj.row.name }}
+    <br/>
+    {{ dj.row.description }}
+    <br/>
+    {% if dj.dj_id == 6 %}
+        使用次数：{{ dj.times }}次
+    {% else %}
+        {{ dj.row.status }}
+    {% endif %}
+    <br/>
+    特效：不可掉落
+    <br/>
+    特效：不可丢弃
+    <br/>
+    特效：不可交易
+    <br/>
+    特效：不可给予
+    <br/>
+    {% if dj.useUrl is not empty %}
+        {% if dj.dj_id == 7 %}
+            <a href="{{ url(request, dj.useUrl) }}">标记当前地图</a>
+            <br/>
+        {% else %}
+            <a href="{{ url(request, dj.useUrl) }}">使用</a>
+            <br/>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/SpecialThing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

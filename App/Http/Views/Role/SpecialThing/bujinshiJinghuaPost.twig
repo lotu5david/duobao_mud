@@ -1,0 +1,39 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if role_thing.row.is_no_drop %}
+        {% if role_thing.equipped %}□{% endif %}一{{ role_thing.row.unit }}「{{ role_thing.row.name }}」
+    {% else %}
+        {% if role_thing.equipped %}□{% endif %}一{{ role_thing.row.unit }}{{ role_thing.row.name }}
+    {% endif %}
+    <br/>
+    {% if role_thing.row.description is not empty %}
+        {{ role_thing.row.description }}
+        <br/>
+    {% endif %}
+    {% if role_thing.row.attack %}
+        攻击力: {{ role_thing.row.attack }}
+        <br/>
+    {% endif %}
+    {% if role_thing.row.defence %}
+        防御力: {{ role_thing.row.defence }}
+        <br/>
+    {% endif %}
+    {% if role_thing.row.dodge %}
+        闪避力: {{ role_thing.row.dodge }}
+        <br/>
+    {% endif %}
+    耐久度: {{ role_thing.durability }}/{{ role_thing.row.max_durability }}
+    <br/>
+    崭新度: {{ role_thing.statusString }}
+    <br/>
+    {% if role_thing.row.is_no_drop %}
+        不可掉落
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, role_thing.fixUrl) }}">修补</a>
+    <br/>
+    <a href="{{ url(request, 'Role/SpecialThing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

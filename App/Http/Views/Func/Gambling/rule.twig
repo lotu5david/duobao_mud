@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    「赌大小」玩法：
+    <br/>
+    共用三粒色子撒在一只碗里，色子点数总和；
+    <br/>
+    三 至 十 为「小」；
+    <br/>
+    十一 至 十八 为「大」；
+    <br/>
+    三粒色子点数相同，则大小通吃；
+    <br/>
+    开大赔大，开小赔小，一赔一；
+    <br/>
+    本赌场暂时只接受黄金为赌注；
+    <br/>
+    赌资将直接从钱庄中扣除，请提前将赌资存入钱庄；
+    <br/>
+    赌注为一到两百两黄金。
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

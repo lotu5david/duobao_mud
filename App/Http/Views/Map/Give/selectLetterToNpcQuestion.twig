@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要给予【{{ npc.name }}】这封书信吗？
+    <br/>
+    <a href="{{ url(request, role_thing.give_url) }}">确定给予</a>
+    <br/>
+    <a href="{{ url(request, role_thing.back_url) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

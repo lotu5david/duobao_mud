@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
+    <br/>
+    * 暂时关闭注册入口，注册新账号请联系QQ群管理员。
+    <br/>
+    * QQ群：<a href="{{ config('Game', 'QQ_GROUP_LINK') }}">{{ config('Game', 'QQ_GROUP') }}</a>
+    <br/>
+    已有账号?&nbsp;<a href="login">点击登录</a>
+{% endblock %}

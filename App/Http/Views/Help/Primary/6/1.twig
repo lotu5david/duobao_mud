@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    菜单篇将向你详细叙述状态/选项菜单前面教程中未提及的功能，你将熟悉游戏中的辅助功能。
+    <br/>
+    在这里你可以了解：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/6/2') }}">界面风格</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/6/3') }}">字体设置</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

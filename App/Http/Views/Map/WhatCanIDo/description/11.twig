@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    打怪累了？来美丽的镜湖钓钓鱼吧，从新手村广场往北走一步就到了。记得先去镜湖西边的商店买一根钓鱼竿，然后点“状态/选项―随身物品―钓鱼竿―装配”就可以装配上使用了。
+    <br/>
+    或者你也可以去长安城赌场玩赌大小搏一搏，当然赌博你需要拥有一定的本金，长安城赌场暂时只接受黄金作为赌注，单次赌博1-200黄金。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

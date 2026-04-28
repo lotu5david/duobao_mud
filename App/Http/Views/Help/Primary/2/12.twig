@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （在这里你可以修改昵称，也就是武林人物的称号，逃跑系数可以让你在打斗中自动逃跑，请查看相应链接后的参数说明获得详细说明。）
+    <br/>
+    修改呢称 参数说明
+    <br/>
+    设定逃跑系数 参数说明
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/11') }}">返回个人信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

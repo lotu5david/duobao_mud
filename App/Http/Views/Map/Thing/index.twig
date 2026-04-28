@@ -1,0 +1,16 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if things is not empty %}
+        {% for thing in things %}
+            <a href="{{ url(request, thing.viewUrl) }}">{{ thing.name }}</a>
+            <br/>
+        {% endfor %}
+    {% else %}
+        空空如也。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

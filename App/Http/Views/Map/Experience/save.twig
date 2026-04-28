@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你当前可积蓄的修行为{{ experience }}。
+    <br/>
+    注意一旦你积蓄修行那么你当前修行值会降低，同时会降低你生命，攻击力等，请想好再确定。
+    <br/>
+    请输入你想积蓄多少年的修行：
+    <form action="{{ url(request, 'Map/Experience/savePost') }}" method="post">
+        <input type="text" name="year" placeholder="请输入年数" min="1" maxlength="9">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

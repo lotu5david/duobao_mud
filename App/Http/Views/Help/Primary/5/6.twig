@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这时你就和木人你一招我一式的打起来，整个战斗的普通招式都是系统帮你完成的，所以这点和系统人是 绝对公平的，你不用担心网速问题。请点击「查看战况」
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/7') }}">查看战况</a> 特殊攻击 投降 逃跑
+    <br/>
+    你看起来气血充盈。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

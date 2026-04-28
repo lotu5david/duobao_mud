@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    从新手村广场往西来到聚义厅，点“我要拜师”，然后选择一个人，就可以发出拜师请求，可以多向几个人发出请求，如果对方同意，就拜师成功，之后可以在“状态/选项―江湖关系―师徒关系”中和师傅聊天了。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

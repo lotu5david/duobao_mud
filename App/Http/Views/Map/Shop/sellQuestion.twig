@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你确定以{{ get_hans_money(role_thing.sellPrice) }}卖出这{{ role_thing.row.unit }}{{ role_thing.row.name }}吗？
+    <br/>
+    <a href="{{ url(request, role_thing.sellPostUrl) }}">确定卖出</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Shop/sellIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

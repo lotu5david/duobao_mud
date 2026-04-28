@@ -1,0 +1,31 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    一本{{ xinfa.row.name }}
+    <br/>
+    {% if xinfa.row.description %}
+        {{ xinfa.row.description }}
+        <br/>
+    {% endif %}
+    类型: {{ xinfa.row.kind }}心法
+    <br/>
+    所需修行: {{ get_hans_number(xinfa.row.experience) }}年
+    <br/>
+    {% if xinfa.row.skill_id %}
+        所需技能: {{ xinfa.row.skill_lv }}级{{ xinfa.skill.name }}
+        <br/>
+    {% endif %}
+    门派: {{ xinfa.sect }}
+    <br/>
+    经验: {{ xinfa.experience }}/{{ xinfa.need_experience }}
+    <br/>
+    等级: {{ xinfa.lv }}
+    <br/>
+    最大等级: {{ xinfa.max_lv }}
+    <br/>
+    <a href="{{ url(request, pickUpUrl) }}">捡起</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

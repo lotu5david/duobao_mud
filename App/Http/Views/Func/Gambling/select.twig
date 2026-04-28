@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你当前钱庄共存有：{{ get_hans_money(request.roleRow.bank_balance) }}。
+    <br/>
+    你当前最多可押注二百两黄金
+    <br/>
+    最少可押注一两黄金
+    <br/>
+    请输入你想押注的金额（黄金）
+    <form action="{{ url(request, bet_url) }}" method="post">
+        输入数量：
+        <br/>
+        <input type="text" name="number">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

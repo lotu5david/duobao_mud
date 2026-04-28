@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ number }}{{ o_role_thing.row.unit }}{{ o_role_thing.row.name }}
+    <br/>
+    {{ o_role_thing.row.description }}
+    <br/>
+    价格：{{ price }}
+    <br/>
+    <a href="{{ url(request, consent_url) }}">同意交易</a>
+    <br/>
+    <a href="{{ url(request, refuse_url) }}">拒绝交易</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

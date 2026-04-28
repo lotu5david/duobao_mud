@@ -1,0 +1,7 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ message }}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

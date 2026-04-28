@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    任何时候你如果迷路了，点“返回首页”，然后点“新手村”，就又可以回到新手村了；如果你有钱，还可以到长安广场坐马车，可以很快到达全国各大城市。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

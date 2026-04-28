@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    杀戮则与切磋不同，杀戮你死我活，直到一方死亡才会结束战斗，胜利者（胜利数将会+1）而战败者将会死亡（战败数+1）并接受惩罚。
+    <br/>
+    江湖厮杀死亡惩罚是非常严重的！
+    <br/>
+    一、玩家身上携带的金钱将会全部掉落。
+    <br/>
+    二、玩家身上携带的普通物品及普通装备将会全部掉落。
+    <br/>
+    ...
+    <br/>
+    因此强烈建议新手玩家不要随身携带太多金钱及重要物品。可以选择将金钱存放至钱庄，将物品装备典当（相当于存入仓库）。切记！！！
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/13') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

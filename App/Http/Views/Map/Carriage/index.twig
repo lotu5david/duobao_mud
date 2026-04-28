@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    我的马车便宜又安全，收费：四十两白银。
+    <br/>
+    本车行已经和全国钱庄合作，坐车费用直接从钱庄扣除。
+    <br/>
+    你想去哪里？
+    <br/>
+    {% for carriage in carriages %}
+        <a href="{{ url(request, carriage.ride_url) }}">{{ carriage.city_name }}</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

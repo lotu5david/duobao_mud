@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [装备类型]
+    <br/>
+    游戏中装备类型分为：武器、衣服、内甲、鞋子。
+    <br/>
+    武器：主要增加攻击力。
+    <br/>
+    衣服：主要增加防御力。
+    <br/>
+    护甲：主要增加防御力。
+    <br/>
+    鞋子：主要增加闪避力。
+    <br/>
+    [武器类型]
+    <br/>
+    武器分为：刀、剑、爪。
+    <br/>
+    装备对应类型的武器才可以使用对应类型的武功。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

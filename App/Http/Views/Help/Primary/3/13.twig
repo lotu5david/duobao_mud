@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你告诉我是云：“哈哈”。
+    <br/>
+    对方就会收到这样的信息，现在点击「返回」到在线用户列表，教你如何添加好友。
+    <br/>
+    （12：8）【陌生人】「小旋风」我是风：哈哈
+    <br/>
+    回复 加为好友 加入黑名单
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/1') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

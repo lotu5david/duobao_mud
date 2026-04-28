@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你已将{{ year }}年修行转化{{ exp }}点心法经验。
+    <br/>
+    <a href="{{ url(request, 'Map/MysteriousOldMan/ExpToExpQuestion') }}">继续转化</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

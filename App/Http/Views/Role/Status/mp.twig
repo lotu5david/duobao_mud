@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要花费多少的气血进行修炼？
+    <form action="{{ url(request, 'Role/Status/mpPost') }}" method="post">
+        输入气血<input type="text" name="hp">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Role/Status/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

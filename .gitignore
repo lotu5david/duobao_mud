@@ -1,0 +1,7 @@
+/.idea
+/App/Runtime
+/vendor/
+/admin/vendor/
+/admin/node_modules/
+*.pid
+*.log

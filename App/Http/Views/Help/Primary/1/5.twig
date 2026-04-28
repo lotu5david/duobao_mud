@@ -1,0 +1,35 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （这里就是柳如烟的信息了，特殊的人物会有特殊的链接，比如拜师，点点看都是做什么的？）
+    <br/>
+    【剑侠】柳如烟
+    <br/>
+    一个漂亮的小美眉，加入五岳剑派可以找她。
+    <br/>
+    她俏脸生春，妙目含情，轻轻一笑，不觉让人怦然心动。
+    <br/>
+    看起来大约二十多岁。
+    <br/>
+    武功看起来好像半生不熟，出手似乎不轻。（可以看出她大概的武功，不要去打太厉害的人哦。）
+    <br/>
+    她看起来气血充盈。
+    <br/>
+    □烟雨剑（这是身上的装备，如果你能把对方打死，那就有可能得到他的装备哦。）
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/6') }}">拜师</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/7') }}">对话</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/8') }}">切磋</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/9') }}">杀戮</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

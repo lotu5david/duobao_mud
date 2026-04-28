@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    仓库容量：{{ count }}/{{ request.roleRow.xinfa_storage }}
+    <a href="{{ url(request, 'Func/XinfaStorage/extendQuestion') }}">扩充仓库</a>
+    <br/>
+    {% if xinfas is empty %}
+        你的仓库空空如也。
+        <br/>
+    {% else %}
+        您要取出以下哪些心法？
+        <br/>
+        {% for xinfa in xinfas %}
+            <a href="{{ url(request, xinfa.popUrl) }}">一本{% if xinfa.private_name %}{{ xinfa.private_name }}的{% endif %}{{ xinfa.row.name }}</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if count >= request.roleRow.xinfa_storage %}
+        你的心法仓库已经满了。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Func/XinfaStorage/pushIndex') }}">存入心法</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

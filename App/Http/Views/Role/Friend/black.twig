@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if friends is not empty %}
+        {% for friend in friends %}
+            {% if friend.viewUrl is not empty %}
+                <a href="{{ url(request, friend.viewUrl) }}">{{ friend.name }}</a>
+                <a href="{{ url(request, friend.unblockUrl) }}">删除黑名单</a>
+                <br/>
+            {% else %}
+                {{ friend.name }}
+                <a href="{{ url(request, friend.unblockUrl) }}">删除黑名单</a>
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        你还没有拉黑任何人。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Contact/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

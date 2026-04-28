@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% for thing in things %}
+        <a href="{{ url(request, thing.viewUrl) }}">一{{ thing.unit }}{{ thing.name }}({{ get_hans_money(thing.money) }}
+            )</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

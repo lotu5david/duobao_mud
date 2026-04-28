@@ -1,0 +1,22 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Chat/index') }}">聊天频道</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Message/switch') }}">消息开关</a>
+    {# <br/> #}
+    {# 历史聊天记录 #}
+    {# <a href="{{ url(request, 'Role/Chat/history') }}">历史聊天记录</a> #}
+    <br/>
+    <a href="{{ url(request, 'Role/Mail/index') }}">我的邮箱</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Friend/index') }}">好友列表</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Friend/manage') }}">好友管理</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Friend/black') }}">黑名单列表</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

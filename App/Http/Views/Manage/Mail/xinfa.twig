@@ -1,0 +1,36 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    发送心法邮件：
+    <br/>
+    <form method="post" action="{{ url(request, post_url) }}">
+        玩家名字（不能是无名氏，必须完全正确，不然无法送达，留空则发给全服玩家）：
+        <br/>
+        <input type="text" name="name">
+        <br/>
+        内容（10000字以内，可以留空）：
+        <br/>
+        <textarea name="content"></textarea>
+        <br/>
+        心法：
+        <br/>
+        <select name="id">
+            {% for xinfa in xinfas %}
+                <option value="{{ xinfa.id }}">{{ xinfa.name }}</option>
+            {% endfor %}
+        </select>
+        <br/>
+        等级（1-999）：
+        <br/>
+        <input type="text" name="lv" value="1">
+        <br/>
+        最大等级(1-999)：
+        <br/>
+        <input type="text" name="max_lv" value="1">
+        <br/>
+        <input type="submit" value="确认">
+    </form>
+    <a href="{{ url(request, 'Manage/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

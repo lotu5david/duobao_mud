@@ -1,0 +1,12 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这位大侠，你已经完成太多任务了，需要验证后才能继续任务。(如不验证，将暂停连续任务，且连续任务环数不会停止累计。)
+    <br/>
+    <button class="link" onclick="window.location.href='{{ url(request, 'Map/ConsecutiveMission/verify') }}'">前往验证</button>
+    {#    <a href="{{ url(request, 'Map/ConsecutiveMission/verify') }}">前往验证</a> #}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

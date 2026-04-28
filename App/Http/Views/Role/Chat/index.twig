@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Chat/public') }}">公共频道</a>
+    <br/>
+    帮派频道
+    <br/>
+    <a href="{{ url(request, 'Role/Chat/rumour') }}">传言频道</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Chat/jianghu') }}">江湖频道</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Chat/system') }}">系统频道</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Contact/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

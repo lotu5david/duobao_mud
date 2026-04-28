@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你使用一根金丝楠木扩建心法仓库。心法仓库容量增加了2格。
+    <br/>
+    <a href="{{ url(request, 'Func/XinfaStorage/extendPost') }}">继续使用</a>
+    <br/>
+    <a href="{{ url(request, 'Func/XinfaStorage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

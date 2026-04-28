@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if message %}
+        {{ message }}
+    {% else %}
+        {{ npc.name }}道：入得{{ sect }}，当团结互助！
+        <br/>
+        你跪下来向{{ npc.name }}恭恭敬敬地磕了三个响头，叫道：「师父！」
+        <br/>
+        {{ npc.name }}收你做了{{ sect }}第{{ get_hans_number(seniority) }}代弟子。
+    {% endif %}
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

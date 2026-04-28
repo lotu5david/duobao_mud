@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你目前共学过{{ get_hans_number(role_skills_count) }}种技能：
+    <br/>
+    {% for role_skill in role_skills %}
+        <a href="{{ url(request, role_skill.viewUrl) }}">{% if role_skill.set %}□{% endif %}{{ role_skill.name }}
+            ({{ role_skill.lv }}级/{{ role_skill.percent }}%)</a>
+        <br/>
+    {% endfor %}
+    请点击要配置武功的基础武功类型。
+    <br/>
+    武功名称后括号中左边的数表示该项武功的等级，右边的数是这个级别的已升级百分比。
+    <br/>
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

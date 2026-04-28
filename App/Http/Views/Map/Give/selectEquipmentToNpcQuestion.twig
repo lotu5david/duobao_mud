@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if role_thing.row.is_no_drop %}
+        确定将这{{ role_thing.row.unit }}「{{ role_thing.row.name }}」给予给【{{ npc.name }}】吗？
+    {% else %}
+        确定将这{{ role_thing.row.unit }}{{ role_thing.row.name }}给予给【{{ npc.name }}】吗？
+    {% endif %}
+    <br/>
+    <a href="{{ url(request, role_thing.give_url) }}">确定给予</a>
+    <br/>
+    <a href="{{ url(request, role_thing.back_url) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

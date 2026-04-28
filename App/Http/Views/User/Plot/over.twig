@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你获得一百文铜钱
+    <br/>
+    欢迎进入这个真实互动的江湖，在这里，你可以与真人比武，可以与真人交友，俗话说人的名树的影，建议你先进入新手村取个名字，然后生活一段时间熟悉后再踏入江湖。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">进入教程</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/delivery/8') }}">进入新手村</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/delivery/8') }}">直接进入江湖</a>
+{% endblock %}

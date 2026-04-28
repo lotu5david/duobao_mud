@@ -1,0 +1,9 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    从新手村广场往北走，到镜湖，可以捡钱；往西走到长安客栈，和江湖百晓生对话领取任务，完成任务后能挣到比较多的钱，任务不好做还可以取消后重领。
+    <br/>
+    <a href="{{ url(request, 'Map/WhatCanIDo/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

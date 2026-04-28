@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （点击物品后你就把竹剑捡起来了，去看看随身物品，它已经在你身上了呀。）
+    <br/>
+    竹剑
+    <br/>
+    这是一把练习剑法用的竹剑。
+    <br/>
+    你把竹剑捡了起来。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/13') }}">随身物品</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

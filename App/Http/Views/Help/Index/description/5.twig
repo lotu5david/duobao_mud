@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [游戏任务]
+    <br/>
+    游戏中任务主要分为以下几类：主线任务、支线任务、跑环任务、送信任务以及部分特殊任务。
+    <br/>
+    完成任务可以获得丰厚的奖励，一定不要错过哦。
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

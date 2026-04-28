@@ -1,0 +1,37 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    现在就可以向师傅学习技能了，请点击「学艺」
+    <br/>
+    【剑侠】柳如烟
+    <br/>
+    一个漂亮的小美眉，加入五岳剑派可以找她。
+    <br/>
+    她长发如云，肌肤胜雪，不知倾倒了多少英雄豪杰。
+    <br/>
+    看起来大约二十多岁。
+    <br/>
+    武功看起来好像半生不熟，出手似乎不轻。
+    <br/>
+    她看起来气血充盈。
+    <br/>
+    她身上带有：
+    <br/>
+    □烟雨剑
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/6') }}">学艺</a>
+    <br/>
+    叛师
+    <br/>
+    对话
+    <br/>
+    切磋
+    <br/>
+    杀戮
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

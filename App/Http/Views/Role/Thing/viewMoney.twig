@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ get_hans_money(role_thing.number) }}
+    <br/>
+    <a href="{{ url(request, role_thing.throwQuestionUrl) }}">丢弃</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

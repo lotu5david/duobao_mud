@@ -1,0 +1,20 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if thing.number > 1 %}
+        你要丢弃多少{{ thing.row.unit }}{{ thing.row.name }}？
+        <form action="{{ url(request, thing.throwUrl) }}" method="post">
+            <input type="text" name="number" value="1" min="1" maxlength="9" size="10">
+            <br/>
+            <input type="submit" value="确定丢弃">
+        </form>
+    {% else %}
+        你要丢弃这{{ thing.row.unit }}{{ thing.row.name }}吗？
+        <br/>
+        <a href="{{ url(request, thing.throwUrl) }}">确定丢弃</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

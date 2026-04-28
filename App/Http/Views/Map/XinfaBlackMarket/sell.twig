@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要以多少白银的价格寄售这本{{ role_xinfa.row.name }}？
+    <br/>
+    输入价格（白银）
+    <form action="{{ url(request, role_xinfa.sellPostUrl) }}" method="post">
+        <input type="text" name="price" min="1">
+        <br/>
+        <input type="submit" value="确定">
+    </form>
+    <a href="{{ url(request, 'Map/XinfaBlackMarket/sellIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

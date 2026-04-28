@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ role_thing.row.name }}
+    <br/>
+    {% if role_thing.row.description is not empty %}
+        {{ role_thing.row.description }}
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, role_thing.openUrl) }}">开启</a>
+    <br/>
+    <a href="{{ url(request, role_thing.throwQuestionUrl) }}">丢弃</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Thing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

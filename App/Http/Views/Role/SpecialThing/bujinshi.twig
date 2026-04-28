@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你拿起一块补金石，准备修补哪件装备？
+    <br/>
+    {% for role_thing in role_things %}
+        {% if role_thing.row.is_no_drop %}
+            <a href="{{ url(request, role_thing.viewUrl) }}">{% if role_thing.equipped %}□{% endif %}
+                一{{ role_thing.row.unit }}「{{ role_thing.row.name }}」</a>
+        {% else %}
+            <a href="{{ url(request, role_thing.viewUrl) }}">{% if role_thing.equipped %}□{% endif %}
+                一{{ role_thing.row.unit }}{{ role_thing.row.name }}</a>
+        {% endif %}
+        <br/>
+    {% endfor %}
+    {% if dj.useUrl is not empty %}
+        <a href="{{ url(request, dj.useUrl) }}">使用</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/SpecialThing/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

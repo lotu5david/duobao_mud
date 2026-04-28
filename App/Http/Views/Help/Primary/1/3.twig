@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    (不同的场景可能有不同的功能，比如长安客栈可以睡觉，通过睡觉，你的生命值和精神值可以得到恢复，不过睡觉需要花费一些时间。请点击返回场景继续教程。)
+    <br/>
+    你现在正睡得香呢
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/3') }}">等待</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">返回场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

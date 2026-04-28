@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你发现战斗过程中你的修行，潜能上升了。虽然切磋武功一般只要任何一方气血减少一半，切磋就会自动停止 但是对于刚学武之人，武功根基浅，自我保护能力不强，很可能一招就被打死了，所以要小心。
+    <br/>
+    下面介绍如何和玩家互相切磋
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/11') }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

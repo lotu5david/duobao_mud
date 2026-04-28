@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    欢迎来到这个武侠的世界，行走篇将会帮助您熟悉这个世界。
+    <br/>
+    在游戏中，您就是这个游戏中的一个人，通过拜师，学会一身武艺，行走江湖，解开武林秘密，获得种种宝物。
+    <br/>
+    这个世界是由一个个场景组成，在每个场景中您可以：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">察看场景</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/4') }}">察看人物</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/11') }}">察看物品</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

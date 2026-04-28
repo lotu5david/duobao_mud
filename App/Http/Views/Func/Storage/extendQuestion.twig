@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你当前有一根金丝楠木，是否确认用它来扩建随身仓库？
+    <br/>
+    <a href="{{ url(request, 'Func/Storage/extendPost') }}">确认</a>
+    <br/>
+    <a href="{{ url(request, 'Func/Storage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

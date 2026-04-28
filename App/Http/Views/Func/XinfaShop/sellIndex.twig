@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你身上可以卖出的心法：
+    <br/>
+    {% for role_xinfa in role_xinfas %}
+        <a href="{{ url(request, role_xinfa.sellUrl) }}">一本{{ role_xinfa.row.name }}(回收价{{ role_xinfa.price }})</a>
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

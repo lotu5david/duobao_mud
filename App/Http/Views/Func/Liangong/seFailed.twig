@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    黑暗中，突然耳边传来“嗤嗤”的破空之声！
+    <br/>
+    原来是练功房中的机关发射出的暗器。
+    <br/>
+    你招架不及，被暗器打中了。
+    <br/>
+    <a href="{{ url(request, 'Func/Liangong/se') }}">继续练功</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

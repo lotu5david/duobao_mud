@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【VIP排行】
+    <br/>
+    {% for top in tops %}
+        {% if top.online %}
+            第{{ top.top }}名：<a href="{{ url(request, top.viewUrl) }}">{{ top.name }}</a> ({{ top.value }})
+        {% else %}
+            第{{ top.top }}名：{{ top.name }} ({{ top.value }})
+        {% endif %}
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Role/Top/VipLevel') }}">领取VIP等级奖励</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Top/VipDay') }}">领取每日奖励</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Top/VipRe') }}">规则</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Top/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

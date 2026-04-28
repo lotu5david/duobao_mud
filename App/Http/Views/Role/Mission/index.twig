@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if no_mission %}
+        你当前没有需要完成的任务！
+        <br/>
+    {% endif %}
+    {% if qunfanglou_mission_messages is not empty %}
+        {% for qunfanglou_mission_message in qunfanglou_mission_messages %}
+            {{ qunfanglou_mission_message }}
+            <br/>
+        {% endfor %}
+    {% endif %}
+    {% if display_consecutive_mission %}
+        <a href="{{ url(request, 'Map/ConsecutiveMission/view') }}">连续任务</a>
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, 'Role/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

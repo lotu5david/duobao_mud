@@ -1,0 +1,66 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ role_title }}{{ role_row.name }}
+{#    {% if vip > 7 %}#}
+{#        <span style="color: purple; font-weight: bolder;">[VIP{{ vip }}]</span>#}
+{#    {% elseif vip > 4 %}#}
+{#        <span style="color: red; font-weight: bolder;">[VIP{{ vip }}]</span>#}
+{#    {% elseif vip > 0 %}#}
+{#        <span style="color: orange; font-weight: bolder;">[VIP{{ vip }}]</span>#}
+{#    {% else %}#}
+{#        [VIP{{ vip }}]#}
+{#    {% endif %}#}
+    <br/>
+    红名值：{{ role_row.red }}
+    <br/>
+    杀人数：{{ role_row.kills }}
+    <br/>
+    被杀数：{{ role_row.killed }}
+    <br/>
+    江湖名声：0
+    <br/>
+    {{ ta }}{{ role_row.appearance }}
+    <br/>
+    {{ ta }}看起来{{ get_hans_number(role_age) }}多岁。
+    <br/>
+    {{ ta }}的武功看起来好像{{ wugong_description }}，{{ attack_description }}。
+    <br/>
+    {{ ta }}{{ status_description }}。
+    <br/>
+    {% if equipments is not empty %}
+        {{ ta }}身上带有：
+        <br/>
+        {% for equipment in equipments %}
+            {% if equipment.is_no_drop %}
+                □「{{ equipment.name }}」
+                <br/>
+            {% else %}
+                □{{ equipment.name }}
+                <br/>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, send_url) }}">对话</a>
+    {% if follow_url is not empty %}
+     | <a href="{{ url(request, follow_url) }}">加为好友</a>
+    <br/>
+{% endif %}
+    {% if un_follow_url is not empty %}
+         | <a href="{{ url(request, unfollow_url) }}">删除好友</a>
+        <br/>
+    {% endif %}
+    {% if follow_url == null and un_follow_url == null %}
+    <br/>
+{% endif %}
+    <a href="{{ url(request, trade_url) }}">交易</a> | <a href="{{ url(request, give_url) }}">给予</a>
+    <br/>
+
+    <a href="{{ url(request, kill_url) }}">杀戮</a> | <a href="{{ url(request, duel_url) }}">切磋</a>
+
+
+    <br/>
+    <a href="{{ url(request, 'Map/View/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

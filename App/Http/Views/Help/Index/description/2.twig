@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    [货币类型]
+    <br/>
+    游戏中货币分为四种：铜钱、银两、黄金、元宝。
+    <br/>
+    货币均以物品形式存在，玩家可以自由丢弃、拾取、销毁、交易。
+    <br/>
+    其中元宝为游戏商场指定货币，可在商场购买特殊道具。
+    <br/>
+    [货币兑换比例]
+    <br/>
+    一百文铜钱 = 一两白银
+    <br/>
+    一百两白银 = 一两黄金
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回上级</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

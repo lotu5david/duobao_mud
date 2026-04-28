@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    同样你来到练武场
+    <br/>
+    你来到了练武场
+    <br/>
+    你遇到了<a href="{{ url(request, 'Help/Primary/description/5/12') }}">木人、木人、木人和「剑侠」血魔世家</a>
+    <br/>
+    这里有竹剑、竹刀和竹杖
+    <br/>
+    请点击你遇到的人
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

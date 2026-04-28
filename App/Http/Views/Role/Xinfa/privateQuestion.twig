@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你确定将这本{{ role_xinfa.row.name }}私有化吗？每本心法只能私有化一次，且不能反悔。
+    <br/>
+    <a href="{{ url(request, privateUrl) }}">确定</a>
+    <br/>
+    <a href="{{ url(request, backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

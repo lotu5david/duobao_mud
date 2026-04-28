@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    生命：280/280
+    <br/>
+    生命值也就是健康值，左边的数是当前值，右边的数是最大值，战斗会导致生命值下降，当生命值很低时就会昏迷，如果再受到攻击，就会死亡，变为鬼魂2分钟后会复活，不过身上的东西也就掉了，极品装备除外。通过睡觉和服药可以恢复生命当前值，当前值会随时间恢复，生命最大值会依年龄和修行的改变而变化。)
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

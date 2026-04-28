@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你躺上寒玉床，只觉得冰冷刺骨，内力运转一周后，逐渐抵消了大半凉意。
+    <br/>
+    你的{{ role_skill.row.name }}得到了提升。
+    <br/>
+    {{ role_skill.row.name }}({{ lv }}级/{{ percent }}%)
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

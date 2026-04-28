@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    阿紫对你说，我最喜欢收集天下的名衣，你能帮我满足这个心愿吗？
+    <br/>
+    <a href="{{ url(request, receive_url) }}">继续</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

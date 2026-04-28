@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要花多少气血来修炼内力？
+    <br/>
+    （修炼内力就是将气血，也就是生命值转化成内力，修炼内力时，内力的当前值会增加，当增加到最大值的2倍时，内力的最大值会加1，每次使用的气血越多，产生的内力也越多，当然你的生命值也会减少。）
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/3') }}">返回身体状态</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

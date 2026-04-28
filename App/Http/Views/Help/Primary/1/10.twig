@@ -1,0 +1,21 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （点击标有方向的连接会到达相应方向的场景哦，这个场景的地上有了物品，快去点“这里有”后面的链接看看这里有什么？然后你可以返回东面的长安客栈继续看其他功能的介绍。）
+    <br/>
+    你来到了朱雀大街
+    <br/>
+    这里有<a href="{{ url(request, 'Help/Primary/description/1/11') }}">竹剑和竹刀</a>
+    <br/>
+    请选择你的行走方向：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/2') }}">东：长安客栈</a>
+    <br/>
+    你走在一条繁忙的街道上，看着操着南腔北调的人们行色匆匆。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

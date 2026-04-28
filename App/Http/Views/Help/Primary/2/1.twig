@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    属性篇将向你详细叙述关于人物属性的一些内容，你将对你在游戏中的人物有一个全面的了解。
+    <br/>
+    在这里你可以了解：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/2') }}">身体状况</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/11') }}">个人信息</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

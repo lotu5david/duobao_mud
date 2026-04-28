@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要丢弃这封送给【{{ map.name }}】的【{{ npc.name }}】的书信吗？
+    <br/>
+    <a href="{{ url(request, role_thing.throwUrl) }}">确定丢弃</a>
+    <br/>
+    <a href="{{ url(request, role_thing.backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if request.roleRow.switch_public == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/1') }}">允许公共聊天消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/2') }}">拒绝公共聊天消息</a>
+    {% endif %}
+    <br/>
+    {% if request.roleRow.switch_stranger == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/3') }}">允许陌生人消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/4') }}">拒绝陌生人消息</a>
+    {% endif %}
+    <br/>
+    {% if request.roleRow.switch_arena == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/5') }}">允许竞技场消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/6') }}">拒绝竞技场消息</a>
+    {% endif %}
+    <br/>
+    {% if request.roleRow.switch_faction == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/7') }}">允许帮派消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/8') }}">拒绝帮派消息</a>
+    {% endif %}
+    <br/>
+    {% if request.roleRow.switch_rumour == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/9') }}">允许传言消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/10') }}">拒绝传言消息</a>
+    {% endif %}
+    <br/>
+    {% if request.roleRow.switch_jianghu == 0 %}
+        <a href="{{ url(request, 'Role/Message/switch/11') }}">允许江湖消息</a>
+    {% else %}
+        <a href="{{ url(request, 'Role/Message/switch/12') }}">拒绝江湖消息</a>
+    {% endif %}
+    <br/>
+    <a href="{{ url(request, 'Role/Contact/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

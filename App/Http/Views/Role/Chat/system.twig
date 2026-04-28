@@ -1,0 +1,24 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <a href="{{ url(request, 'Role/Chat/system') }}">刷新</a> |
+    <a href="{{ url(request, 'Role/Chat/index') }}">切换频道</a>
+    <br/>
+    【系统频道】
+    <br/>
+    {% if chat_logs is not empty %}
+        {% for chat_log in chat_logs %}
+            ({{ chat_log.date_time }}){{ chat_log.content }}
+            <br/>
+        {% endfor %}
+    {% else %}
+        系统频道空空如也。
+        <br/>
+    {% endif %}
+    <a href="{{ url(request, last_page) }}">上一页</a>
+    <a href="{{ url(request, next_page) }}">下一页</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Chat/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

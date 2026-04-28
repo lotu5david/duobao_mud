@@ -1,0 +1,17 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你坐下来运气用功，一股内息开始在体内流动。
+    <br/>
+    {# 气血：{{ role_attrs.hp }}/{{ role_attrs.maxHp }} #}
+    {# <br/> #}
+    内力：{{ role_attrs.mp }}/{{ role_attrs.maxMp }}
+    <br/>
+    {# 精神：{{ role_attrs.jingshen }}/{{ role_attrs.maxJingshen }} #}
+    {# <br/> #}
+    <a href="{{ url(request, 'Role/Status/mpPost/1') }}">继续修炼</a>
+    <br/>
+    <a href="{{ url(request, 'Role/Status/mp') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

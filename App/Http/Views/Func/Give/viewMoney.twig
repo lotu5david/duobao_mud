@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ money }}
+    <br/>
+    <a href="{{ url(request, consent_url) }}">接受赠与</a>
+    <br/>
+    <a href="{{ url(request, refuse_url) }}">拒绝赠与</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

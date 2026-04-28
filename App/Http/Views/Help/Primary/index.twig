@@ -1,0 +1,25 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    【游戏入门指导】
+    <br/>
+    江湖世界，血雨腥风，下面的教程将让你快速了解游戏操作，尽快步入这个武侠世界，成为江湖高手，笑傲武林。请跟随指南一步步熟悉{{ config('Game', 'NAME') }}，当你熟悉后你会为他惊叹、着迷。十年大侠请忽略，无论你曾经是梦网大侠还是空网大侠都欢迎回家，久违了！请直接进入江湖，开始翻云覆雨吧，爷青回！萌新请详细阅读攻略，跟随攻略先熟悉游戏：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/1') }}">行走篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/2/1') }}">属性篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/1') }}">交流篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/1') }}">学艺篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/5/1') }}">战斗篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/6/1') }}">菜单篇</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Index/index') }}">返回教程</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

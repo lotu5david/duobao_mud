@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你提了一口真气，双手发劲，脚下连点，踏着悬崖上突出的石头，纵身向上攀越。
+    <br/>
+    你觉得一口真气用尽，轻功渐渐不济，只得重新寻找了凸出的岩石攀附。
+    <br/>
+    你隐约觉得自己的基础轻功有所进步。
+    <br/>
+    ({{ lv }}级/{{ percent }}%)
+    <br/>
+    <a href="{{ url(request, around_url) }}">环顾四周</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

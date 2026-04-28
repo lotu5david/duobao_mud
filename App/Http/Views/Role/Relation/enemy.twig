@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% for enemy in enemies %}
+        {% if enemy.online %}
+            <a href="{{ url(request, enemy.viewUrl) }}">{{ enemy.name }}</a>
+        {% else %}
+            {{ enemy.name }}
+        {% endif %}
+        <br/>
+    {% else %}
+        你没有仇人！
+        <br/>
+    {% endfor %}
+    <a href="{{ url(request, 'Role/Relation/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

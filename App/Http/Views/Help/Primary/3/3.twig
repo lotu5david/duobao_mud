@@ -1,0 +1,23 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    游戏还拥有论坛系统，大家可以通过首页进入论坛或者前往长安城小茶楼处进入论坛。论坛内可以畅所欲言，随时随地和其他玩家交流。
+    <br/>
+    但需要注意的是，需文明交流，理性交流。我们禁止任何人在游戏内发布如下内容：
+    <br/>
+    一、涉黄涉毒涉毒内容。
+    <br/>
+    二、挑衅攻击游戏运营团队的言语
+    <br/>
+    三、社会敏感话题，涉及国家、社会的不良言论等。
+    <br/>
+    违反以上条例者将会受到游戏禁言惩罚！禁言后将无法使用聊天系统、论坛系统。情节恶劣者将予以封号处罚，望周知。
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/3/1') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

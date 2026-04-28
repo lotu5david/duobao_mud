@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    这时就会列出基本剑法能配合的特殊武功列表，请点击「回风拂柳剑」就能使回风拂柳剑和基本剑法配合了
+    <br/>
+    你要把哪种特殊技能和基本剑法配合使用：
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/11') }}">回风拂柳剑(2级/0%)</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

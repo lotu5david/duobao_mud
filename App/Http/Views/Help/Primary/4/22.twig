@@ -1,0 +1,19 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    学会了武功还要学会如何使用，特殊武功需要配合基本武功，并且装备对应的兵器才能真正发挥威力
+    <br/>
+    空手的时候自然用的是基本拳脚以及配合的特殊武功，譬如大金刚拳等等
+    <br/>
+    拿刀的时候自然用的是基本刀法以及配合的特殊武功，譬如春风快意刀等
+    <br/>
+    拿剑的时候自然用的是基本剑发以及配合的特殊武功，譬如回风拂柳剑等
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/4/12') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

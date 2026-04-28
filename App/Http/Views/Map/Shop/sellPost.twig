@@ -1,0 +1,11 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你卖掉了一{{ role_thing.row.unit }}{{ role_thing.row.name }}。
+    <br/>
+    获得{{ get_hans_money(role_thing.sellPrice) }}，已自动存入钱庄。
+    <br/>
+    <a href="{{ url(request, 'Map/Shop/sellIndex') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

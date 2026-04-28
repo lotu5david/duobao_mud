@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    （点击场景的物品链接会看到场景中有哪些物品，点击一个物品它就属于你了，快，把竹剑捡起来。）
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/description/1/12') }}">一把竹剑</a>
+    <br/>
+    一把竹刀
+    <br/>
+    <a href="{{ url(request, 'Help/Primary/index') }}">返回教程首页</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回首页</a>
+{% endblock %}

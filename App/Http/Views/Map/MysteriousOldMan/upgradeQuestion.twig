@@ -1,0 +1,15 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    当前{% if role_xinfa.private_name %}{{ role_xinfa.private_name }}的{% endif %}{{ role_xinfa.row.name }}最大等级为{{ role_xinfa.max_lv }}级
+    <br/>
+    提升为{{ role_xinfa.next_max_lv }}级需要{{ role_xinfa.money }}两白银
+    <br/>
+    需要的白银会直接从钱庄扣除
+    <br/>
+    <a href="{{ url(request, role_xinfa.upgradeUrl) }}">确定提升</a>
+    <br/>
+    <a href="{{ url(request, 'Map/MysteriousOldMan/upgradeList') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

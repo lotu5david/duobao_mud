@@ -1,0 +1,27 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {{ role_skill.name }}
+    <br/>
+    {% if role_skill.is_base == 0 %}
+        {{ role_skill.description }}
+        <br/>
+    {% endif %}
+    {% if role_skill.is_base == 1 %}
+        {% if role_skills is not empty %}
+            你可以配置下列技能：
+            <br/>
+            {% for _role_skill in role_skills %}
+                <a href="{{ url(request, _role_skill.setUrl) }}">{{ _role_skill.name }}({{ _role_skill.lv }}
+                    级/{{ get_percent(_role_skill.experience, get_skill_exp(_role_skill)) }}%)</a>
+                <br/>
+            {% endfor %}
+        {% else %}
+            你没有学习任何能够配置的技能。
+            <br/>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url(request, 'Role/Skill/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

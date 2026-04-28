@@ -1,0 +1,18 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    {% if things is empty %}
+        当前没有可存入仓库的物品。
+        <br/>
+    {% else %}
+        你要存入什么物品？
+        <br/>
+        {% for thing in things %}
+            <a href="{{ url(request, thing.pushUrl) }}">一{{ thing.row.unit }}{{ thing.row.name }}</a>
+            <br/>
+        {% endfor %}
+    {% endif %}
+    <a href="{{ url(request, 'Func/Storage/index') }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'User/Center/index') }}">返回游戏</a>
+{% endblock %}

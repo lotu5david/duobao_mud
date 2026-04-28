@@ -1,0 +1,13 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    你要丢弃多少钱？(1为一文铜钱，100为一两白银，10000为一两黄金)
+    <form action="{{ url(request, role_thing.throwUrl) }}" method="post">
+        <input type="text" name="number" min="1">
+        <br/>
+        <input type="submit" value="确定丢弃">
+    </form>
+    <a href="{{ url(request, role_thing.backUrl) }}">返回</a>
+    <br/>
+    <a href="{{ url(request, 'Map/Index/index') }}">返回游戏</a>
+{% endblock %}

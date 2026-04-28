@@ -1,0 +1,42 @@
+{% extends "Base/parent.twig" %}
+
+{% block body %}
+    <img src="{{ config('Game', 'LOGO') }}" alt="LOGO" width="160px" height="100px"/>
+    <br/>
+    {% if message is not empty %}
+        <span style="color: #ff0000;">{{ message }}</span>
+        <br/>
+    {% endif %}
+    <form method="post">
+        手机号:
+        <br/>
+        <label>
+            <input type="text" name="phone">
+        </label>
+        <br/>
+        用户名:
+        <br/>
+        <label>
+            <input type="text" name="username">
+        </label>
+        <br/>
+        密码:
+        <br/>
+        <label>
+            <input type="text" name="password">
+        </label>
+        <br/>
+        确认密码:
+        <br/>
+        <label>
+            <input type="text" name="password_confirm">
+        </label>
+        <br/>
+        <input type="submit" value="注册">
+    </form>
+    已有账号?&nbsp;<a href="login">点击登录</a>
+    <br/>
+    * 用户名长度为 6-16 位，可以由数字、字母和汉字组成。
+    <br/>
+    * 密码长度为 6-16 位，可以由大、小写字母和数字组成。
+{% endblock %}
